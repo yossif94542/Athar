@@ -1,0 +1,372 @@
+/* ==========================================================================
+   Zekra - type system and surface tokens
+   One Latin face, one Arabic face, one scale. Loaded last on every page so it
+   sits on top of the legacy declarations rather than beside them.
+
+   Latin: Inter (variable 400-700). Arabic: IBM Plex Sans Arabic (400-700).
+   Inter is the closest open face to the system font Apple ships: neutral,
+   high x-height, drawn for interfaces at 12-16px. IBM Plex Sans Arabic shares
+   its stroke contrast and rhythm, so a line that mixes Arabic and Latin does
+   not jump in weight or x-height. Neither is a handwriting or display face,
+   and the stack ends in real families instead of the `cursive` generic, which
+   resolves to a different font on every phone.
+
+   Card and keepsake typography is deliberately outside this file: the studio
+   font picker (.font-*) and the vault mood fonts (.f-*) keep their own
+   families, because a printed keepsake may legitimately be handwritten.
+   ========================================================================== */
+
+:root {
+    /* Brand. Renaming the brand is this one line: the wordmark reads its text
+       from here. */
+    --brand-name: "Athar";
+
+    /* Families */
+    --font-latin: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    --font-arabic: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', 'Segoe UI', Tahoma;
+    --font-sans: var(--font-latin), var(--font-arabic), 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+    /* Scale. Fluid: every step is a phone size at 360, and reaches exactly
+       the old desktop value at 768 and above, so nothing below a tablet is
+       asked to render a desktop measure. */
+    --text-2xs: 0.6875rem;
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: clamp(1.0625rem, 2.4vw, 1.125rem);
+    --text-xl: clamp(1.1875rem, 3vw, 1.375rem);
+    --text-2xl: clamp(1.375rem, 4vw, 1.75rem);
+    --text-3xl: clamp(1.5rem, 5vw, 2.25rem);
+    --text-4xl: clamp(1.75rem, 6vw, 3rem);
+    --text-5xl: clamp(2rem, 7.5vw, 4rem);
+    --text-6xl: clamp(2.25rem, 9vw, 5.25rem);
+
+    /* Weights */
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+
+    /* Leading */
+    --leading-tight: 1.05;
+    --leading-snug: 1.2;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.65;
+
+    /* Tracking. Never negative on anything that can hold Arabic. */
+    --tracking-tight: -0.02em;
+    --tracking-normal: 0;
+    --tracking-wide: 0.08em;
+
+    /* Colour. Aliased onto the theme variables the pages already set, so a
+       palette change stays a one-variable edit. */
+    --color-paper: var(--paper, #fdfcf0);
+    --color-surface: #ffffff;
+    --color-ink: var(--ink, #333333);
+    --color-ink-muted: #6b625b;
+    --color-line: rgba(0, 0, 0, 0.08);
+    /* One accent, defined once. Terracotta, the direction the logo work
+       settled on. --accent and --accent-soft are the names the studio flow
+       reads; --heart is the name the older page rules read. All of them
+       resolve here, so there is a single value to change. */
+    --color-accent: #B4432F;
+    --color-accent-soft: #F2D9D2;
+    --color-on-accent: #ffffff;
+    --accent: var(--color-accent);
+    --accent-soft: var(--color-accent-soft);
+    --heart: var(--color-accent);
+    /* Names the studio flow and the checkout read. They were not defined
+       anywhere, so those screens were falling back to hardcoded values.
+       They point at the palette the pages already set. */
+    --bg: var(--paper, #fdfcf0);
+    --surface: #FFFDFA;
+    --muted: #7A6E66;
+    --line: #EAE2D8;
+    --rad: 16px;
+
+    /* One shadow and one radius language. */
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+}
+
+html {
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-normal);
+    letter-spacing: var(--tracking-normal);
+    font-variant-ligatures: common-ligatures;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+    font-style: normal;
+}
+
+h1 { font-size: var(--text-5xl); }
+h2 { font-size: var(--text-4xl); }
+h3 { font-size: var(--text-2xl); }
+h4 { font-size: var(--text-xl); }
+h5, h6 { font-size: var(--text-lg); letter-spacing: var(--tracking-normal); }
+
+p, li, dd, dt, figcaption, blockquote {
+    font-family: var(--font-sans);
+    letter-spacing: var(--tracking-normal);
+}
+
+button, input, select, textarea, optgroup, label, legend {
+    font-family: var(--font-sans);
+    letter-spacing: var(--tracking-normal);
+}
+
+button, [role="button"] { font-weight: var(--weight-medium); }
+
+code, pre, kbd, samp, .mono { font-family: var(--font-mono); }
+
+strong, b { font-weight: var(--weight-semibold); }
+
+small { font-size: var(--text-sm); }
+
+/* Arabic and RTL: no tracking at all, and the Arabic face first so Arabic is
+   never picked up by a Latin-only family. */
+:lang(ar), [lang="ar"], [dir="rtl"] {
+    font-family: var(--font-arabic), var(--font-latin), sans-serif;
+    letter-spacing: var(--tracking-normal);
+}
+
+/* The wordmark. Its text comes from --brand-name, so renaming the brand is a
+   single line in this file. No logo mark here on purpose. */
+.brand-wordmark {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-weight: var(--weight-semibold);
+    font-size: var(--text-xl);
+    line-height: 1;
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-ink);
+    text-decoration: none;
+    text-transform: none;
+    white-space: nowrap;
+}
+
+.brand-wordmark::before { content: var(--brand-name); }
+
+.brand-wordmark--sm { font-size: var(--text-base); }
+.brand-wordmark--lg { font-size: var(--text-2xl); }
+
+/* Placeholder for card art that is not in the repo yet: a card face carrying
+   the wordmark, a rule and which half of the pair it is. It reads as a card
+   on purpose, so the boutique tile never shows a blank white box where an
+   image failed. */
+.card-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0.7rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+}
+
+.card-placeholder .brand-wordmark {
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-tight);
+}
+
+.card-placeholder-rule {
+    width: 100%;
+    height: 1px;
+    background: var(--color-line);
+}
+
+.card-placeholder-label {
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-medium);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-ink-muted);
+}
+
+/* Buttons and boxes: one shape, one shadow, no hand-drawn radius and no
+   hard offset shadow. The cartoon treatment was the loudest tell left once
+   the type was fixed. */
+.btn-3d,
+.btn-3d:hover,
+.btn-3d:active {
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    transform: none;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.btn-3d { border-width: 1px; border-color: var(--color-line); }
+.btn-3d:hover { box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06), 0 14px 32px rgba(0, 0, 0, 0.10); }
+.btn-3d:active { transform: scale(0.985); }
+
+.doodle-box {
+    border-width: 1px;
+    border-color: var(--color-line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+}
+
+/* The hero call to action is a button, not a billboard. */
+.hero-header .btn-3d {
+    font-size: var(--text-lg);
+    padding: 0.9rem 1.8rem;
+}
+
+@media (max-width: 768px) {
+    .doodle-box { box-shadow: var(--shadow-soft) !important; }
+}
+
+/* Hero headline: one weight, one tracking, no gradient fill. */
+.hero-title {
+    font-family: var(--font-sans);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-ink);
+    text-wrap: balance;
+}
+
+/* ==========================================================================
+   Chrome overrides.
+   Generated from every font-family declaration still living in the page
+   styles and in vault.css. Each selector is re-declared here with the token
+   stack, prefixed with `html body` so it also outranks a single-class rule
+   injected later (the Tailwind runtime does that). No existing rule was
+   edited, so this block is additive and reversible.
+   ========================================================================== */
+
+html body,
+html body #master-hq-admin,
+html body #v2-watermark,
+html body #zk-branch-popover .zk-ack-btn,
+html body #zk-branch-popover .zk-btn-rose,
+html body #zk-corner-modal .zk-ack-btn,
+html body #zk-corner-modal .zk-branch-pill,
+html body #zk-corner-modal .zk-btn-cream,
+html body #zk-corner-modal .zk-btn-outline,
+html body #zk-corner-modal .zk-btn-rose,
+html body #zk-corner-modal .zk-btn-rose-soft,
+html body #zk-corner-modal .zk-filter-chip,
+html body #zk-corner-modal .zk-pill-badge,
+html body #zk-corner-modal .zk-room-link,
+html body #zk-corner-modal .zk-space-voice-btn,
+html body #zk-corner-modal .zk-studio-chip,
+html body #zk-corner-modal .zk-tab-btn,
+html body #zk-corner-modal .zk-tone-btn,
+html body .pin-display,
+html body .sub,
+html body .zk-ack-btn,
+html body .zk-ack-status,
+html body .zk-artifact-label,
+html body .zk-branch-composer textarea,
+html body .zk-branch-pill,
+html body .zk-branch-pop-sub,
+html body .zk-branch-pop-title,
+html body .zk-btn-cream,
+html body .zk-btn-outline,
+html body .zk-btn-rose,
+html body .zk-btn-rose-soft,
+html body .zk-chat-fab,
+html body .zk-chat-fab-hint,
+html body .zk-check-pill,
+html body .zk-dir-pill,
+html body .zk-empty-txt,
+html body .zk-eyebrow,
+html body .zk-filter-chip,
+html body .zk-floating-pet .zk-pet-name-tag,
+html body .zk-growth-top,
+html body .zk-inline-row input,
+html body .zk-lead,
+html body .zk-life-lines,
+html body .zk-mini-info span,
+html body .zk-mini-info strong,
+html body .zk-modal-title,
+html body .zk-modal-whisper,
+html body .zk-moment-who,
+html body .zk-moments-composer textarea,
+html body .zk-note-preview,
+html body .zk-pet-emoji,
+html body .zk-pet-name-inp,
+html body .zk-pet-name-tag,
+html body .zk-pet-speech,
+html body .zk-pill-badge,
+html body .zk-pinned-note p,
+html body .zk-reply-bubble,
+html body .zk-ritual-head h3,
+html body .zk-ritual-head p,
+html body .zk-ritual-soft-status,
+html body .zk-room-heading,
+html body .zk-rule-note,
+html body .zk-snap-cap,
+html body .zk-space-voice-btn,
+html body .zk-stage-hint,
+html body .zk-studio-chip,
+html body .zk-title,
+html body .zk-tone-btn,
+html body h1,
+html body h2,
+html body h3,
+html body h4
+{ font-family: var(--font-sans); }
+
+/* ==========================================================================
+   Phone sizes for the display utilities
+   The shop page sets its headings with Tailwind utilities (text-7xl and
+   friends), and a class beats the element rules above, so those headings
+   stayed at their desktop measure on a phone. These are the same steps,
+   scoped to the shop page so the vault keeps its own scale. 768px and up is
+   untouched, which is why the desktop reads exactly as before.
+   ========================================================================== */
+@media (max-width: 767px) {
+    body.zk-shop .text-8xl,
+    body.zk-shop .text-7xl {
+        font-size: clamp(2rem, 9vw, 2.75rem);
+        line-height: 1.08;
+    }
+
+    body.zk-shop .text-6xl {
+        font-size: clamp(1.75rem, 8vw, 2.375rem);
+        line-height: 1.1;
+    }
+
+    body.zk-shop .text-5xl {
+        font-size: clamp(1.5rem, 7vw, 2rem);
+        line-height: 1.12;
+    }
+
+    body.zk-shop .text-4xl {
+        font-size: clamp(1.375rem, 6vw, 1.75rem);
+        line-height: 1.15;
+    }
+
+    body.zk-shop .text-3xl {
+        font-size: clamp(1.25rem, 5.4vw, 1.5rem);
+        line-height: 1.2;
+    }
+
+    /* the hero headline is pinned with !important further up the page */
+    body.zk-shop .hero-header h1 {
+        font-size: clamp(1.75rem, 8vw, 2.25rem) !important;
+    }
+}

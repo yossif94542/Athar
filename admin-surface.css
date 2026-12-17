@@ -1,0 +1,448 @@
+/* ==========================================================================
+   Zekra - admin surface
+   The settings panel, in the same language as the page it edits: paper,
+   one ink, one accent, Inter for Latin and IBM Plex Sans Arabic for Arabic,
+   one radius, no gradients, no shadows. Nothing here changes behaviour.
+   ========================================================================== */
+
+#admin-panel {
+    --adm-rad: 12px;
+    --adm-line: var(--line, #EAE2D8);
+    --adm-paper: var(--paper, #FDFCF0);
+    --adm-surface: var(--surface, #FFFDFA);
+    --adm-ink: var(--ink, #2A211C);
+    --adm-muted: var(--muted, #6B625B);
+    --adm-accent: var(--accent, #B4432F);
+    --adm-accent-soft: var(--accent-soft, #F2D9D2);
+    background: var(--adm-paper) !important;
+    color: var(--adm-ink) !important;
+    font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif) !important;
+    padding: calc(20px + env(safe-area-inset-top, 0px)) 0 calc(32px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* no decorative depth anywhere in the panel */
+#admin-panel *,
+#admin-panel *::before,
+#admin-panel *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    background-image: none !important;
+    filter: none !important;
+}
+
+/* --- head ---------------------------------------------------------------- */
+
+#admin-panel .adm-head {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 20px 14px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#admin-panel .adm-title {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'IBM Plex Sans Arabic', 'Noto Sans Arabic', Tahoma, sans-serif !important;
+    font-size: 26px;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--adm-ink);
+    margin: 0;
+}
+
+#admin-panel .adm-sub {
+    margin: 4px 0 0;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--adm-muted);
+}
+
+#admin-panel .adm-head-actions { display: flex; align-items: center; gap: 8px; }
+
+#admin-panel .adm-logout,
+#admin-panel #c-adm {
+    background: var(--adm-surface) !important;
+    border: 1px solid var(--adm-line) !important;
+    color: var(--adm-muted) !important;
+    border-radius: var(--adm-rad) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    padding: 0 12px !important;
+    height: 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    cursor: pointer;
+}
+
+#admin-panel #c-adm { width: 40px !important; padding: 0 !important; color: var(--adm-ink) !important; }
+#admin-panel #c-adm i { font-size: 20px; }
+
+/* --- tabs --------------------------------------------------------------- */
+
+#admin-panel .adm-nav-row {
+    display: flex;
+    gap: 8px;
+    padding: 0 20px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--adm-line);
+    margin-bottom: 4px;
+}
+
+#admin-panel .adm-nav-row::-webkit-scrollbar { display: none; }
+
+#admin-panel .adm-tab-icon {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--adm-rad) !important;
+    border: 1px solid var(--adm-line) !important;
+    background: var(--adm-surface) !important;
+    color: var(--adm-muted) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+#admin-panel .adm-tab-icon.t-act {
+    border-color: var(--adm-accent) !important;
+    background: var(--adm-accent-soft) !important;
+    color: var(--adm-accent) !important;
+}
+
+/* --- content ------------------------------------------------------------ */
+
+#admin-panel .adm-content {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 18px 20px 8px;
+    position: static !important;
+}
+
+#admin-panel .t-pan { display: none; }
+#admin-panel .t-pan.p-act { display: block; }
+
+#admin-panel .adm-lbl,
+#admin-panel .t-pan > span,
+#admin-panel .t-pan > label,
+#admin-panel .t-pan .text-\[10px\].font-black {
+    display: block !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em !important;
+    text-transform: none !important;
+    color: var(--adm-muted) !important;
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+}
+
+#admin-panel .adm-sect {
+    margin: 22px 0 10px;
+    padding-top: 18px;
+    border-top: 1px solid var(--adm-line);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--adm-muted);
+}
+
+/* --- fields ------------------------------------------------------------- */
+
+#admin-panel input[type="text"],
+#admin-panel input[type="number"],
+#admin-panel input[type="date"],
+#admin-panel input[type="datetime-local"],
+#admin-panel input[type="password"],
+#admin-panel select,
+#admin-panel textarea,
+#admin-panel [contenteditable="true"] {
+    width: 100% !important;
+    background: var(--adm-surface) !important;
+    border: 1px solid var(--adm-line) !important;
+    border-radius: var(--adm-rad) !important;
+    color: var(--adm-ink) !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    padding: 13px 14px !important;
+    margin: 0 0 16px !important;
+    min-height: 48px;
+    outline: none !important;
+}
+
+#admin-panel select {
+    appearance: none;
+    background-image: none !important;
+    padding-right: 36px !important;
+}
+
+#admin-panel input:focus,
+#admin-panel select:focus,
+#admin-panel textarea:focus,
+#admin-panel [contenteditable="true"]:focus {
+    border-color: var(--adm-accent) !important;
+}
+
+#admin-panel [contenteditable="true"]:empty::before {
+    content: attr(placeholder);
+    color: var(--adm-muted);
+}
+
+/* file pickers: one flat row */
+#admin-panel .adm-file {
+    position: relative;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    border: 1px dashed var(--adm-line) !important;
+    border-radius: var(--adm-rad) !important;
+    background: var(--adm-surface) !important;
+    margin-bottom: 16px;
+    padding: 0 14px;
+}
+#admin-panel .adm-file input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer;
+    margin: 0 !important; min-height: 0 !important; padding: 0 !important; border: 0 !important;
+}
+#admin-panel .adm-file span {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: var(--adm-muted) !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+/* checkboxes: one row, label left, box right */
+#admin-panel .adm-check {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: var(--adm-surface) !important;
+    border: 1px solid var(--adm-line) !important;
+    border-radius: var(--adm-rad) !important;
+    padding: 14px !important;
+    margin-bottom: 10px;
+}
+#admin-panel .adm-check span { font-size: 15px !important; font-weight: 500 !important; color: var(--adm-ink) !important; letter-spacing: 0 !important; text-transform: none !important; }
+#admin-panel .adm-check input { width: 22px !important; height: 22px !important; margin: 0 !important; accent-color: var(--adm-accent); }
+
+/* --- writing surface ---------------------------------------------------- */
+
+#admin-panel .adm-write { margin: 4px 0 6px; }
+
+#admin-panel .adm-tools { display: flex; gap: 8px; margin-bottom: 8px; }
+
+#admin-panel .adm-tool {
+    width: 44px;
+    height: 40px;
+    border: 1px solid var(--adm-line) !important;
+    border-radius: 10px !important;
+    background: var(--adm-surface) !important;
+    color: var(--adm-ink) !important;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+#admin-panel .adm-tool:active { background: var(--adm-accent-soft) !important; }
+
+#admin-panel #welcome-msg-input {
+    min-height: 150px !important;
+    font-size: 16px !important;
+    line-height: 1.65 !important;
+    font-weight: 400 !important;
+    padding: 16px !important;
+    margin-bottom: 8px !important;
+}
+
+#admin-panel .adm-note {
+    margin: 0 0 4px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--adm-muted);
+}
+
+/* --- buttons ------------------------------------------------------------ */
+
+#admin-panel .b-svadm,
+#admin-panel .adm-primary {
+    width: 100% !important;
+    background: var(--adm-accent) !important;
+    color: #FFFDFA !important;
+    border: 0 !important;
+    border-radius: var(--adm-rad) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    min-height: 52px !important;
+    padding: 0 18px !important;
+    margin: 10px 0 0 !important;
+    cursor: pointer;
+}
+
+#admin-panel .adm-quiet {
+    width: 100% !important;
+    background: var(--adm-surface) !important;
+    color: var(--adm-ink) !important;
+    border: 1px solid var(--adm-line) !important;
+    border-radius: var(--adm-rad) !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    min-height: 48px !important;
+    padding: 0 18px !important;
+    margin: 8px 0 0 !important;
+    cursor: pointer;
+}
+
+#admin-panel .adm-danger {
+    color: var(--adm-accent) !important;
+    border-color: var(--adm-accent-soft) !important;
+}
+
+/* theme picker: same radius and border as every other control */
+#admin-panel .zk-theme-pick { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+#admin-panel .zk-theme-pick button {
+    flex: 1 1 0;
+    min-width: 0;
+    border: 1px solid var(--adm-line) !important;
+    border-radius: var(--adm-rad) !important;
+    background: var(--adm-surface) !important;
+    color: var(--adm-ink) !important;
+    padding: 10px 4px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+}
+#admin-panel .zk-theme-pick button.is-active,
+#admin-panel .zk-theme-pick button[aria-pressed="true"] {
+    border-color: var(--adm-accent) !important;
+    color: var(--adm-accent) !important;
+}
+#admin-panel .zk-theme-pick small { display: block; font-size: 11px; color: var(--adm-muted); font-weight: 400; }
+
+/* gallery + order lists: flat rows, no cards */
+#admin-panel #adm-gal-list > * {
+    background: var(--adm-surface) !important;
+    border: 1px solid var(--adm-line) !important;
+    border-radius: var(--adm-rad) !important;
+}
+#admin-panel #admin-section-order-list > * {
+    background: var(--adm-surface) !important;
+    border: 1px solid var(--adm-line) !important;
+    border-radius: var(--adm-rad) !important;
+}
+#admin-panel #admin-section-order-list button {
+    border-radius: 10px !important;
+    border: 1px solid var(--adm-line) !important;
+    background: var(--adm-paper) !important;
+    color: var(--adm-ink) !important;
+}
+
+/* the old inner cards (wallet cards, date block) lose their tint */
+#admin-panel .bg-gray-50,
+#admin-panel .bg-pink-50\/70,
+#admin-panel .bg-slate-50,
+#admin-panel .bg-indigo-50\/50,
+#admin-panel .bg-\[\#151319\] {
+    background: var(--adm-surface) !important;
+    border-color: var(--adm-line) !important;
+}
+
+/* --- misc: headings, helper text, the dashed upload boxes --------------- */
+
+#admin-panel h3 {
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    color: var(--adm-ink) !important;
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+}
+
+#admin-panel h4 { font-family: inherit !important; color: var(--adm-ink) !important; }
+
+#admin-panel p {
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--adm-muted) !important;
+}
+
+#admin-panel .border-dashed {
+    border: 1px dashed var(--adm-line) !important;
+    border-radius: var(--adm-rad) !important;
+    background: var(--adm-surface) !important;
+    padding: 16px !important;
+}
+
+#admin-panel .border-dashed span {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--adm-muted) !important;
+}
+
+/* secondary actions, by id */
+#admin-panel #btn-save-start-date,
+#admin-panel #tp-order button[onclick^="saveSectionOrder"],
+#admin-panel #btn-add-gal,
+#admin-panel #btn-seal-capsule {
+    width: 100% !important;
+    background: var(--adm-accent) !important;
+    color: #FFFDFA !important;
+    border: 0 !important;
+    border-radius: var(--adm-rad) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    min-height: 52px !important;
+    padding: 0 18px !important;
+    margin: 10px 0 0 !important;
+}
+
+#admin-panel #tp-order button[onclick^="resetSectionOrder"],
+#admin-panel #b-res,
+#admin-panel #b-fx,
+#admin-panel #btn-master-hq-trigger,
+#admin-panel [onclick="runManualCloudSync()"] {
+    width: 100% !important;
+    background: var(--adm-surface) !important;
+    color: var(--adm-ink) !important;
+    border: 1px solid var(--adm-line) !important;
+    border-radius: var(--adm-rad) !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    min-height: 48px !important;
+    padding: 0 18px !important;
+    margin: 8px 0 0 !important;
+}
+
+#admin-panel #tp-order { display: none; }
+#admin-panel #tp-order.p-act { display: block; }
+#admin-panel #tp-order .flex.gap-2 { gap: 8px; }
+#admin-panel #tp-order .flex.gap-2 > button { flex: 1 1 0; }

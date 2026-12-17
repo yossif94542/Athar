@@ -1,0 +1,1316 @@
+/* ============================================================
+   Zekra - design studio flow + checkout
+   Two screens rebuilt as a numbered flow: one decision per
+   screen, a visible count, a sticky action, and a read-it-back
+   receipt before paying.
+
+   Colours, radii and spacing come from the site tokens
+   (--bg, --surface, --ink, --muted, --accent, --accent-soft,
+   --line, --rad). Fallbacks are the current palette values, so
+   these screens hold together even before the token pass lands.
+   Nothing here redefines the global type scale.
+   ============================================================ */
+
+.zk-flow,
+.zk-checkout {
+    --zk-bg: var(--bg, #FBF7F2);
+    --zk-surface: var(--surface, #FFFDFA);
+    --zk-ink: var(--ink, #2A211C);
+    --zk-muted: var(--muted, #7A6E66);
+    --zk-accent: var(--accent, #B4432F);
+    --zk-accent-soft: var(--accent-soft, #F2D9D2);
+    --zk-line: var(--line, #EAE2D8);
+    --zk-rad: var(--rad, 16px);
+    --zk-s1: 6px;
+    --zk-s2: 12px;
+    --zk-s3: 18px;
+    --zk-s4: 26px;
+    --zk-s5: 40px;
+    --zk-shadow: 0 1px 2px rgba(42, 33, 28, .05), 0 14px 34px rgba(42, 33, 28, .05);
+    /* the sticky bar's own height, so the track and the card preview can sit
+       exactly under it instead of guessing a pixel value */
+    --zk-bar-h: 65px;
+    color: var(--zk-ink);
+    background: var(--zk-bg);
+}
+
+/* ---------- the flow shell ---------- */
+
+#studio-overlay {
+    background: var(--bg, #FBF7F2);
+    padding: 0 !important;
+}
+
+.zk-flow {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    width: 100%;
+}
+
+.zk-bar {
+    flex: 0 0 auto;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: var(--zk-s2);
+    padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
+    background: color-mix(in srgb, var(--zk-bg) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid var(--zk-line);
+}
+
+.zk-iconbtn {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--zk-line);
+    border-radius: 999px;
+    background: var(--zk-surface);
+    color: var(--zk-ink);
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform .15s ease, background .15s ease;
+}
+
+.zk-iconbtn:active {
+    transform: scale(.94);
+}
+
+.zk-bar-mid {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.zk-count {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: var(--zk-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.zk-bar-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: var(--zk-ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.zk-track {
+    flex: 0 0 auto;
+    position: sticky;
+    top: calc(var(--zk-bar-h) + env(safe-area-inset-top, 0px));
+    z-index: 59;
+    height: 3px;
+    background: var(--zk-line);
+}
+
+.zk-track-fill {
+    height: 100%;
+    width: 0;
+    background: var(--zk-accent);
+    transition: width .35s cubic-bezier(.4, 0, .2, 1);
+}
+
+.zk-grid {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--zk-s4);
+    padding: var(--zk-s3) 16px 0;
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* ---------- card preview ---------- */
+
+.zk-preview {
+    position: sticky;
+    top: calc(var(--zk-bar-h) + env(safe-area-inset-top, 0px) + 3px);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0 12px;
+    background: var(--zk-bg);
+    border-bottom: 1px solid var(--zk-line);
+    box-shadow: 0 10px 18px -18px rgba(42, 33, 28, .55);
+}
+
+.zk-cardbox {
+    position: relative;
+    width: 100%;
+    height: var(--zk-card-h, 200px);
+}
+
+.zk-preview #card-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 520px !important;
+    max-width: none;
+    margin: 0;
+    transform-origin: top center;
+    transform: translateX(-50%) scale(var(--zk-card-s, .62));
+}
+
+.zk-preview .zk-flip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--zk-line);
+    background: var(--zk-surface);
+    color: var(--zk-ink);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: var(--zk-shadow);
+}
+
+.zk-preview .zk-flip:active {
+    transform: scale(.97);
+}
+
+.zk-preview-hint {
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--zk-muted);
+    text-align: center;
+}
+
+/* ---------- steps ---------- */
+
+.zk-panel {
+    min-width: 0;
+    padding-bottom: 8px;
+}
+
+.zk-step {
+    display: none;
+    animation: zk-in .28s cubic-bezier(.4, 0, .2, 1);
+}
+
+.zk-step.is-active {
+    display: block;
+}
+
+@keyframes zk-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.zk-eyebrow {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--zk-muted);
+}
+
+.zk-title {
+    margin: 0 0 8px;
+    font-size: clamp(25px, 6.4vw, 33px);
+    line-height: 1.08;
+    letter-spacing: -.022em;
+    font-weight: 800;
+    color: var(--zk-ink);
+}
+
+.zk-help {
+    margin: 0 0 var(--zk-s4);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--zk-muted);
+    max-width: 46ch;
+}
+
+.zk-card {
+    background: var(--zk-surface);
+    border: 1px solid var(--zk-line);
+    border-radius: var(--zk-rad);
+    box-shadow: var(--zk-shadow);
+    padding: var(--zk-s3);
+}
+
+.zk-field {
+    display: block;
+    margin-bottom: var(--zk-s3);
+}
+
+.zk-field:last-child {
+    margin-bottom: 0;
+}
+
+.zk-label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--zk-muted);
+}
+
+.zk-hintline {
+    margin: 7px 0 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--zk-muted);
+}
+
+.zk-error {
+    display: none;
+    margin: 7px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #A3241B;
+}
+
+.zk-error.is-on {
+    display: block;
+}
+
+/* choice cards (step 1, payment) */
+
+.zk-choices {
+    display: grid;
+    gap: 10px;
+}
+
+.zk-choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 16px;
+    text-align: left;
+    border: 1px solid var(--zk-line);
+    border-radius: 14px;
+    background: var(--zk-surface);
+    color: var(--zk-ink);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .15s ease, box-shadow .15s ease, transform .1s ease;
+}
+
+.zk-choice:active {
+    transform: scale(.995);
+}
+
+.zk-choice .zk-choice-sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--zk-muted);
+}
+
+.zk-choice .zk-dot {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    border: 1.5px solid var(--zk-line);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    color: transparent;
+}
+
+.zk-choice[aria-pressed="true"],
+.zk-choice.is-on {
+    border-color: var(--zk-ink);
+    box-shadow: 0 0 0 1px var(--zk-ink);
+}
+
+.zk-choice[aria-pressed="true"] .zk-dot,
+.zk-choice.is-on .zk-dot {
+    background: var(--zk-ink);
+    border-color: var(--zk-ink);
+    color: #fff;
+}
+
+/* ---------- sticky action bar ---------- */
+
+.zk-actions {
+    flex-wrap: wrap;
+    position: sticky;
+    bottom: 0;
+    z-index: 55;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 16px calc(env(safe-area-inset-bottom) + 12px);
+    background: color-mix(in srgb, var(--zk-bg) 92%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-top: 1px solid var(--zk-line);
+    margin-top: var(--zk-s4);
+}
+
+.zk-btn {
+    flex: 1 1 auto;
+    white-space: nowrap;
+    min-height: 52px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    cursor: pointer;
+    transition: transform .12s ease, opacity .15s ease, background .15s ease;
+}
+
+.zk-btn:active {
+    transform: scale(.985);
+}
+
+.zk-btn-primary {
+    background: var(--zk-ink);
+    color: #FFFDFA;
+}
+
+.zk-btn-accent {
+    background: var(--zk-accent);
+    color: #FFFDFA;
+}
+
+.zk-btn-ghost {
+    flex: 0 0 auto;
+    background: transparent;
+    border-color: var(--zk-line);
+    color: var(--zk-ink);
+    padding: 0 20px;
+}
+
+.zk-btn[disabled] {
+    opacity: .45;
+    cursor: default;
+    transform: none;
+}
+
+/* ---------- legacy controls, calmed down ----------
+   The panels below reuse the studio's existing controls so no
+   feature is lost. These rules drop the thick borders, the hard
+   offset shadows and the handwriting sizes, and give the inputs
+   one consistent shape. */
+
+.zk-panel [class*="shadow-["] {
+    box-shadow: none !important;
+}
+
+.zk-panel [class*="border-4"],
+.zk-panel [class*="border-2"] {
+    border-width: 1px !important;
+}
+
+.zk-panel [class*="border-[var(--ink)]"] {
+    border-color: var(--zk-line) !important;
+}
+
+.zk-panel .doodle-box {
+    background: var(--zk-surface);
+    border: 1px solid var(--zk-line);
+    border-radius: var(--zk-rad);
+    box-shadow: var(--zk-shadow);
+    padding: var(--zk-s3);
+}
+
+.zk-panel h4,
+.zk-panel h5 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--zk-muted);
+    opacity: 1;
+}
+
+.zk-panel label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--zk-muted);
+    opacity: 1;
+}
+
+.zk-panel input[type="text"],
+.zk-panel input[type="url"],
+.zk-panel input[type="date"],
+.zk-panel textarea,
+.zk-panel select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--zk-ink);
+    background: #fff;
+    border: 1px solid var(--zk-line) !important;
+    border-radius: 12px;
+    padding: 13px 14px;
+    box-shadow: none;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.zk-panel input[type="text"]:focus,
+.zk-panel input[type="url"]:focus,
+.zk-panel input[type="date"]:focus,
+.zk-panel textarea:focus,
+.zk-panel select:focus {
+    border-color: var(--zk-ink) !important;
+    box-shadow: 0 0 0 3px rgba(42, 33, 28, .08);
+}
+
+.zk-panel input::placeholder,
+.zk-panel textarea::placeholder {
+    color: #A79C93;
+    font-weight: 400;
+}
+
+.zk-panel input[type="color"] {
+    width: 38px;
+    height: 38px;
+    padding: 2px;
+    border: 1px solid var(--zk-line) !important;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.zk-panel input[type="range"] {
+    height: 26px;
+    accent-color: var(--zk-accent);
+}
+
+.zk-panel button {
+    font-family: inherit;
+}
+
+.zk-panel .zk-swatchrow {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+.zk-panel .zk-swatchrow button {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    border: 1px solid rgba(42, 33, 28, .18);
+    cursor: pointer;
+    transition: transform .12s ease;
+}
+
+.zk-panel .zk-swatchrow button:active {
+    transform: scale(.92);
+}
+
+/* ---------- review (read it back) ---------- */
+
+.zk-receipt {
+    background: var(--zk-surface);
+    border: 1px solid var(--zk-line);
+    border-radius: var(--zk-rad);
+    box-shadow: var(--zk-shadow);
+    overflow: hidden;
+}
+
+.zk-receipt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px var(--zk-s3);
+    border-bottom: 1px dashed var(--zk-line);
+}
+
+.zk-receipt-head .zk-brand {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.zk-receipt-head .zk-stamp {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--zk-muted);
+}
+
+.zk-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 13px var(--zk-s3);
+    border-bottom: 1px solid var(--zk-line);
+}
+
+.zk-row:last-child {
+    border-bottom: 0;
+}
+
+.zk-row dt,
+.zk-row .zk-row-k {
+    flex: 0 0 38%;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--zk-muted);
+}
+
+.zk-row dd,
+.zk-row .zk-row-v {
+    flex: 1 1 auto;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--zk-ink);
+    overflow-wrap: anywhere;
+}
+
+.zk-row .zk-edit {
+    flex: 0 0 auto;
+    border: 0;
+    background: none;
+    padding: 0;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--zk-accent);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.zk-swatch {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(42, 33, 28, .2);
+    vertical-align: -3px;
+    margin-right: 8px;
+}
+
+.zk-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px var(--zk-s3);
+    background: var(--zk-accent-soft);
+}
+
+.zk-total .zk-total-k {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--zk-ink);
+}
+
+.zk-total .zk-total-v {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: var(--zk-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.zk-fineprint {
+    margin: var(--zk-s2) 0 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--zk-muted);
+}
+
+/* ---------- checkout ---------- */
+
+.zk-checkout {
+    position: fixed;
+    inset: 0;
+    z-index: 11000;
+    display: none;
+    flex-direction: column;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.zk-checkout.is-open {
+    display: flex;
+}
+
+.zk-checkout .zk-grid {
+    grid-template-columns: 1fr;
+    gap: var(--zk-s4);
+    padding-top: var(--zk-s3);
+    padding-bottom: var(--zk-s2);
+}
+
+.zk-co-fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 var(--zk-s3);
+}
+
+.zk-co-input {
+    width: 100%;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--zk-ink);
+    background: #fff;
+    border: 1px solid var(--zk-line);
+    border-radius: 12px;
+    padding: 14px;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.zk-co-input:focus {
+    border-color: var(--zk-ink);
+    box-shadow: 0 0 0 3px rgba(42, 33, 28, .08);
+}
+
+.zk-co-input[aria-invalid="true"] {
+    border-color: #A3241B;
+}
+
+.zk-co-input::placeholder {
+    color: #A79C93;
+    font-weight: 400;
+}
+
+select.zk-co-input {
+    background-image: linear-gradient(45deg, transparent 50%, var(--zk-muted) 50%), linear-gradient(135deg, var(--zk-muted) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 22px, calc(100% - 15px) 22px;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 42px;
+}
+
+.zk-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--zk-line);
+    background: #fff;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--zk-ink);
+    cursor: pointer;
+}
+
+.zk-copy:active {
+    transform: scale(.97);
+}
+
+.zk-pay-note {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--zk-muted);
+    margin: 10px 0 0;
+}
+
+.zk-done {
+    display: none;
+    padding: var(--zk-s3) 16px var(--zk-s5);
+    max-width: 620px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.zk-done.is-on {
+    display: block;
+}
+
+.zk-done-mark {
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: var(--zk-ink);
+    color: #FFFDFA;
+    font-size: 28px;
+    margin-bottom: var(--zk-s3);
+}
+
+.zk-next-list {
+    margin: var(--zk-s2) 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: zk;
+}
+
+.zk-next-list li {
+    position: relative;
+    padding: 12px 0 12px 34px;
+    border-top: 1px solid var(--zk-line);
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--zk-ink);
+    counter-increment: zk;
+}
+
+.zk-next-list li::before {
+    content: counter(zk);
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--zk-accent-soft);
+    color: var(--zk-ink);
+    font-size: 12px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+}
+
+/* ---------- desktop ---------- */
+
+@media (min-width: 900px) {
+    .zk-flow,
+    .zk-checkout {
+        --zk-bar-h: 73px;
+    }
+
+    .zk-grid {
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+        gap: 56px;
+        padding: var(--zk-s5) 40px 0;
+        align-items: start;
+    }
+
+    .zk-preview {
+        top: calc(var(--zk-bar-h) + 4px);
+        padding: 0;
+        background: none;
+    }
+
+    .zk-cardbox {
+        height: auto;
+    }
+
+    .zk-preview #card-container {
+        position: static;
+        width: 100% !important;
+        max-width: 520px;
+        transform: none !important;
+    }
+
+    .zk-bar {
+        padding: 14px 40px;
+    }
+
+    .zk-track {
+        top: var(--zk-bar-h);
+    }
+
+    .zk-actions {
+        padding: 16px 40px;
+        max-width: 1180px;
+        width: 100%;
+        margin: var(--zk-s4) auto 0;
+        border-radius: 0;
+    }
+
+    .zk-actions .zk-btn {
+        flex: 0 0 auto;
+        min-width: 190px;
+    }
+
+    .zk-actions .zk-btn-ghost {
+        min-width: 120px;
+    }
+
+    .zk-actions {
+        justify-content: flex-end;
+    }
+
+    .zk-checkout .zk-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+        padding-bottom: var(--zk-s4);
+    }
+
+    .zk-checkout .zk-actions {
+        justify-content: flex-end;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .zk-step,
+    .zk-track-fill,
+    .zk-btn,
+    .zk-choice {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ---------- step furniture ---------- */
+
+.zk-photorow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.zk-thumb {
+    flex: 0 0 auto;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    border: 1px dashed var(--zk-line);
+    background: #fff center / cover no-repeat;
+}
+
+.zk-thumb.has-photo {
+    border-style: solid;
+}
+
+.zk-slider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.zk-slider input[type="range"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+}
+
+.zk-slider i {
+    color: var(--zk-muted);
+    font-size: 16px;
+}
+
+.zk-slider-val {
+    flex: 0 0 auto;
+    min-width: 46px;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--zk-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.zk-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.zk-inline .zk-choice {
+    flex: 1 1 140px;
+}
+
+.zk-grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.zk-more {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--zk-line);
+}
+
+.zk-more>summary {
+    cursor: pointer;
+    list-style: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--zk-muted);
+}
+
+.zk-more>summary::-webkit-details-marker {
+    display: none;
+}
+
+.zk-more>summary::after {
+    content: '+';
+    float: right;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.zk-more[open]>summary::after {
+    content: '\2013';
+}
+
+.zk-template,
+.zk-add {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px;
+    text-align: left;
+    border: 1px solid var(--zk-line);
+    border-radius: 14px;
+    background: var(--zk-surface);
+    color: var(--zk-ink);
+    font: inherit;
+    cursor: pointer;
+}
+
+.zk-template:active,
+.zk-add:active {
+    transform: scale(.995);
+}
+
+.zk-template-emoji {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--zk-bg);
+    font-size: 19px;
+}
+
+.zk-template-t {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.zk-frames {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.zk-frame {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 6px;
+    border: 1px solid var(--zk-line);
+    border-radius: 12px;
+    background: var(--zk-surface);
+    color: var(--zk-ink);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.zk-frame-chip {
+    width: 100%;
+    aspect-ratio: 1.5;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.zk-brushrow {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.zk-layer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--zk-line);
+}
+
+.zk-layer:last-child {
+    border-bottom: 0;
+}
+
+.zk-layer-k {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.zk-toggle {
+    border: 0;
+    background: none;
+    color: var(--zk-ink);
+    font-size: 20px;
+    line-height: 1;
+    padding: 6px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* the studio's own version buttons carry inline colours from the old
+   switchVersion(); the flow owns their look instead */
+.zk-flow .version-btn {
+    border-color: var(--zk-line) !important;
+    opacity: 1 !important;
+}
+
+.zk-flow .version-btn[aria-pressed="true"] {
+    border-color: var(--zk-ink) !important;
+    box-shadow: 0 0 0 1px var(--zk-ink);
+}
+
+.zk-flow .version-btn .zk-dot {
+    margin-right: 2px;
+}
+
+.zk-swatchrow button {
+    border-radius: 999px;
+}
+
+.zk-swatchrow input[type="color"] {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    overflow: hidden;
+}
+
+.zk-row .zk-row-v {
+    text-align: left;
+}
+
+.zk-actions-sum {
+    display: block;
+    flex: 1 1 100%;
+    order: -1;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--zk-muted);
+    padding: 0 4px 2px;
+}
+
+@media (min-width: 900px) {
+    .zk-preview {
+        background: none;
+        border-bottom: 0;
+        box-shadow: none;
+    }
+
+    .zk-actions-sum {
+        flex: 0 0 auto;
+        order: 0;
+        margin-right: auto;
+        align-self: center;
+        padding: 0;
+    }
+}
+
+.zk-checkout>.zk-grid,
+.zk-checkout>.zk-actions {
+    transition: opacity .2s ease;
+}
+
+.zk-checkout.is-done>.zk-grid,
+.zk-checkout.is-done>.zk-actions {
+    display: none;
+}
+
+/* receipt summary rows (checkout) */
+.zk-sumrow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px var(--zk-s3);
+    border-bottom: 1px solid var(--zk-line);
+}
+
+.zk-sumrow>div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.zk-sumname {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.zk-sumval {
+    flex: 0 0 auto;
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* payment note + copy button on one line */
+.zk-payrow {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.zk-payrow .zk-pay-note {
+    flex: 1 1 auto;
+}
+
+.zk-payrow .zk-copy {
+    flex: 0 0 auto;
+    margin-top: 8px;
+}
+
+/* ---------- order not placed ----------
+   A failed write gets its own screen. It must never carry an amount to
+   send, a number to send it to, or anything that reads as success. */
+
+.zk-failed {
+    display: none;
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: var(--zk-s3) 16px var(--zk-s5);
+}
+
+.zk-failed.is-on {
+    display: block;
+}
+
+.zk-failed-mark {
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: #F7E4DF;
+    color: #A3241B;
+    font-size: 28px;
+    margin-bottom: var(--zk-s3);
+}
+
+.zk-eyebrow-alert {
+    color: #A3241B;
+}
+
+.zk-failed-card {
+    border-color: #E9C9C1;
+    background: #FDF6F4;
+}
+
+.zk-failed-k {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #A3241B;
+}
+
+.zk-checkout.is-failed>.zk-grid,
+.zk-checkout.is-failed>.zk-actions {
+    display: none;
+}
+
+/* ---------- phone targets ----------
+   Every control a finger has to hit is at least 44px tall. The studio's
+   smaller pills and icon buttons were 20-38px, which is a miss on a phone. */
+
+.zk-flow .zk-copy,
+.zk-flow .zk-iconbtn,
+.zk-flow .zk-flip,
+.zk-flow .zk-toggle,
+.zk-checkout .zk-copy,
+.zk-checkout .zk-iconbtn {
+    min-height: 44px;
+}
+
+.zk-flow .zk-iconbtn,
+.zk-checkout .zk-iconbtn {
+    width: 44px;
+    height: 44px;
+}
+
+.zk-flow .zk-flip {
+    padding: 0 18px;
+}
+
+.zk-flow .zk-toggle {
+    min-width: 44px;
+}
+
+.zk-row .zk-edit {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+    margin: -12px 0;
+}
+
+.zk-flow .zk-brushrow {
+    grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+}
+
+.zk-flow .zk-brushrow button {
+    min-height: 44px;
+}
+
+/* the last control on a screen must clear the sticky action bar */
+.zk-panel {
+    padding-bottom: 96px;
+}

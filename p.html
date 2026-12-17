@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Miftah · Public card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F8FA; --card:#FFFFFF; --ink:#2A211C; --ink2:#4A423D; --ink3:#8A8179;
+  --line:#E9ECF1; --acc:#B4552D; --acc-dk:#8F3F1C; --acc-soft:#FBEFE8;
+  --en:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  min-height:100dvh; background:var(--paper); color:var(--ink);
+  font-family:var(--en); display:flex; align-items:center; justify-content:center;
+  padding:24px 18px calc(24px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{width:100%;max-width:400px}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:22px;
+  padding:26px 22px 22px; box-shadow:0 18px 40px -28px rgba(42,33,28,.35);
+}
+.av{
+  width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
+  background:var(--acc); color:#fff; font-size:24px; font-weight:600; margin:0 auto 14px;
+}
+.nm{font-size:20px;font-weight:600;text-align:center;line-height:1.3;margin:0}
+.hd{
+  font-size:12.5px;color:var(--ink3);text-align:center;margin:5px 0 0;
+  direction:ltr;unicode-bidi:isolate;
+}
+.bio{
+  font-size:13px;color:var(--ink2);text-align:center;line-height:1.6;
+  margin:14px 0 0;padding:0 4px;
+}
+.lnk{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  margin:16px auto 0;padding:10px 16px;border-radius:12px;
+  background:var(--acc-soft);border:1px solid #F2D8C9;
+  color:var(--acc-dk);font-size:12px;font-weight:600;text-decoration:none;
+  direction:ltr;max-width:100%;
+}
+.lnk svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 13px}
+.lnk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec{
+  margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);
+  font-size:10.5px;color:var(--ink3);line-height:1.7;text-align:center;
+}
+.brand{
+  display:flex;align-items:center;justify-content:center;gap:7px;margin:18px 0 0;
+  font-size:10px;color:var(--ink3);
+}
+.brand b{font-family:var(--en);letter-spacing:.06em;font-weight:600;color:var(--ink2)}
+.brand .k{
+  width:20px;height:20px;border-radius:6px;background:var(--acc);display:grid;place-items:center;
+}
+.brand .k svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.miss{
+  text-align:center;font-size:12.5px;color:var(--ink2);line-height:1.7;
+}
+/* public accounts: a picture and a username, nothing else */
+.accs{display:flex;flex-direction:column;gap:8px;margin:18px 0 4px}
+.acc{display:flex;align-items:center;gap:10px;background:#FBFAF7;border:1px solid var(--line);border-radius:14px;padding:9px 12px}
+.acc img,.acc .ph{width:34px;height:34px;border-radius:10px;object-fit:cover;flex:0 0 34px}
+.acc .ph{display:grid;place-items:center;background:var(--acc-soft);color:var(--acc-dk);font-weight:700;font-size:13px}
+.acc .u{min-width:0;font-size:13.5px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.acc .u small{display:block;font-size:11px;font-weight:500;color:var(--ink3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="card">
+    <div class="av" id="av">M</div>
+    <h1 class="nm" id="nm">Miftah card</h1>
+    <p class="hd" id="hd"></p>
+    <p class="bio" id="bio"></p>
+    <a class="lnk" id="lk" hidden>
+      <svg viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg>
+      <span id="lkt"></span>
+    </a>
+    <div class="accs" id="accs" hidden></div>
+    <p class="sec">This card is made from the fields its owner chose to publish. Their vault and passwords are encrypted on their own device and never reach this page.</p>
+    <div class="brand">
+      <span class="k"><svg viewBox="0 0 24 24"><circle cx="7.6" cy="12" r="4.1"/><path d="M11.7 12h9.1"/><path d="M17.4 12v4.6"/></svg></span>
+      <span>Athar · <b dir="ltr">MUFTAH</b></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var q=new URLSearchParams((location.hash||'').replace(/^#/,''));
+  var name=(q.get('n')||'').trim().slice(0,60);
+  var handle=(q.get('h')||'').trim().replace(/^@/,'').slice(0,40);
+  var bio=(q.get('b')||'').trim().slice(0,140);
+  var link=(q.get('l')||'').trim().slice(0,120);
+
+  /* Only what a public account is: a username and a picture. No recovery, no
+     note, and nothing that hints at a private vault behind it. */
+  var accounts=[];
+  try{
+    var raw=JSON.parse(q.get('a')||'[]');
+    if(Array.isArray(raw)) accounts=raw.slice(0,20).map(function(r){
+      return {
+        n:String((r&&r.n)||'').slice(0,40),
+        u:String((r&&r.u)||'').slice(0,60),
+        p:/^https:\/\//i.test(String((r&&r.p)||''))?String(r.p).slice(0,300):''
+      };
+    }).filter(function(r){ return r.u||r.n; });
+  }catch(e){ accounts=[]; }
+
+  if(!name && !handle && !accounts.length){
+    $('card').innerHTML='<p class="miss">This card is incomplete. Its owner needs to send the full link from the identity page in Miftah.</p>';
+    return;
+  }
+  if(name){ $('nm').textContent=name; $('nm').setAttribute('dir','auto'); }
+  if(name) $('av').textContent=name.trim().charAt(0).toUpperCase();
+  if(handle){ $('hd').textContent='@'+handle; } else { $('hd').remove(); }
+  if(bio){ $('bio').textContent=bio; $('bio').setAttribute('dir','auto'); } else { $('bio').remove(); }
+
+  if(link){
+    var href=/^https?:\/\//i.test(link) ? link : 'https://'+link;
+    var safe=false;
+    try{ var u=new URL(href); safe=(u.protocol==='http:'||u.protocol==='https:'); }catch(e){ safe=false; }
+    if(safe){
+      $('lk').href=href;
+      $('lk').rel='noopener noreferrer nofollow';
+      $('lk').target='_blank';
+      $('lkt').textContent=href.replace(/^https?:\/\//,'');
+      $('lk').hidden=false;
+    }
+  }
+  if(accounts.length){
+    var box=$('accs');
+    box.innerHTML='';
+    accounts.forEach(function(r){
+      var row=document.createElement('div');
+      row.className='acc';
+      if(r.p){
+        var img=document.createElement('img');
+        img.src=r.p; img.alt=''; img.loading='lazy';
+        /* a picture that does not load leaves a plain slot, not a broken icon */
+        img.addEventListener('error',function(){
+          var ph=document.createElement('span');
+          ph.className='ph'; ph.textContent=(r.n||r.u||'?').trim().charAt(0).toUpperCase();
+          if(img.parentNode) img.parentNode.replaceChild(ph,img);
+        });
+        row.appendChild(img);
+      } else {
+        var ph=document.createElement('span');
+        ph.className='ph'; ph.textContent=(r.n||r.u||'?').trim().charAt(0).toUpperCase();
+        row.appendChild(ph);
+      }
+      var u=document.createElement('span');
+      u.className='u'; u.setAttribute('dir','auto');
+      u.textContent=r.u||r.n;
+      if(r.n && r.u){ var sm=document.createElement('small'); sm.textContent=r.n; u.appendChild(sm); }
+      row.appendChild(u);
+      box.appendChild(row);
+    });
+    box.hidden=false;
+  }
+
+  document.title=(name||('@'+handle)||'Miftah')+' · Miftah';
+})();
+</script>
+<script src="error-collector.js" defer></script>
+</body>
+</html>

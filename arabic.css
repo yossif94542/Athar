@@ -1,0 +1,230 @@
+/* ==========================================================================
+   Zekra - Arabic runs
+   Every Arabic word on the site gets the same treatment: one Arabic face,
+   right-to-left inside whatever line it sits in, isolated so the words either
+   side of it cannot reorder it, and no letter-spacing (tracking pulls the
+   joined letters apart and breaks the script).
+   Nothing here changes the page's direction, only the Arabic runs.
+   ========================================================================== */
+
+.ar,
+[lang="ar"] {
+    font-family: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif !important;
+    direction: rtl !important;
+    unicode-bidi: isolate !important;
+    letter-spacing: 0 !important;
+    word-spacing: 0 !important;
+    text-transform: none !important;
+    font-style: normal !important;
+    font-weight: 500 !important;
+    line-height: 1.6;
+    display: inline-block;
+    vertical-align: baseline;
+}
+
+/* an Arabic-only line: block, so it starts from the right on its own */
+.ar-block,
+[lang="ar"].ar-block {
+    display: block !important;
+    text-align: right !important;
+    unicode-bidi: isolate !important;
+}
+
+/* Arabic inside a field the person types into */
+input[lang="ar"],
+textarea[lang="ar"],
+[contenteditable="true"][lang="ar"] {
+    font-family: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif !important;
+    direction: rtl !important;
+    text-align: right !important;
+    letter-spacing: 0 !important;
+}
+
+
+/* The admin heading, in the page's own type system: the same Latin and Arabic
+   faces as everything else, not a display serif that appears nowhere else. */
+.adm-title {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'IBM Plex Sans Arabic', 'Noto Sans Arabic', Tahoma, sans-serif !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+}
+
+
+/* ==========================================================================
+   The Arabic line box
+   Arabic sits lower and taller than Latin: the descenders and the dots under
+   the letters need room, and a line-height written for Latin (1.0 - 1.2)
+   draws one line over the next. The same goes for letter-spacing, which pulls
+   the joined letters apart and makes a word read as loose letters.
+   These rules only touch Arabic runs, so Latin text keeps its own leading.
+   ========================================================================== */
+
+.ar,
+.ar-block,
+[lang="ar"],
+[dir="rtl"],
+:lang(ar) {
+    letter-spacing: 0 !important;
+    word-spacing: normal;
+    text-transform: none;
+    line-height: 1.6;
+}
+
+/* a heading in Arabic: still tight, but not tight enough to collide */
+h1.ar, h2.ar, h3.ar, h4.ar,
+h1[lang="ar"], h2[lang="ar"], h3[lang="ar"], h4[lang="ar"] {
+    line-height: 1.35 !important;
+}
+
+/* Tailwind's tracking-* and leading-none are written for Latin; on an Arabic
+   page they cut the letters apart and clip the dots, so they are neutralised. */
+[dir="rtl"] [class*="tracking-"],
+[lang="ar"] [class*="tracking-"],
+.ar [class*="tracking-"] {
+    letter-spacing: 0 !important;
+}
+
+[dir="rtl"] [class*="leading-none"],
+[dir="rtl"] [class*="leading-tight"],
+[lang="ar"] [class*="leading-none"],
+[lang="ar"] [class*="leading-tight"] {
+    line-height: 1.45 !important;
+}
+
+/* Nothing in Arabic should be clipped by a fixed height or hidden overflow:
+   the dots and the hamza live above and below the letters. */
+[dir="rtl"] [class*="h-["],
+[lang="ar"] [class*="h-["] {
+    height: auto !important;
+    min-height: 1.6em;
+}
+
+/* A long Arabic name has to wrap inside its card instead of running out of it */
+[dir="rtl"] .nm, [lang="ar"] .nm,
+[dir="rtl"] .name, [lang="ar"] .name {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.45;
+}
+
+
+/* ==========================================================================
+   Arabic-first marketing pages
+   The landing page is written in Arabic but its type scale was set for Latin:
+   headlines at leading 1.05-1.10 and small labels with 1.4px of tracking. In
+   Arabic the first draws one line over the next and the second pulls the
+   joined letters apart. These rules only apply to a page marked ar-page.
+   ========================================================================== */
+
+body.ar-page h1,
+body.ar-page h2,
+body.ar-page h3,
+body.ar-page h4,
+body.ar-page .hero-title {
+    line-height: 1.32 !important;
+    text-transform: none !important;
+}
+
+body.ar-page [class*="leading-none"],
+body.ar-page [class*="leading-tight"] {
+    line-height: 1.4 !important;
+}
+
+body.ar-page [class*="tracking-"],
+body.ar-page .card-placeholder-label {
+    letter-spacing: 0 !important;
+}
+
+body.ar-page .hero-title { line-height: 1.28 !important; letter-spacing: 0 !important; }
+
+/* ==========================================================================
+   English and numbers inside an Arabic page
+
+   Two things broke the Arabic screens. An English sentence dropped into an
+   Arabic panel was reordered by the right-to-left around it, so its full stop
+   jumped to the front and its question mark landed mid-sentence. And a number
+   or an id, being direction-neutral, was laid out with whatever was beside it.
+
+   unicode-bidi: plaintext makes each block choose its own base direction from
+   its first strong character: an English line reads left to right, an Arabic
+   line reads right to left, and neither can reorder the other. Tokens that must
+   never be reordered at all - ids, codes, timestamps, addresses, urls - get
+   .zk-ltr, which pins them.
+   ========================================================================== */
+
+[dir="rtl"] p,
+[dir="rtl"] li,
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3,
+[dir="rtl"] h4, [dir="rtl"] h5, [dir="rtl"] h6,
+[dir="rtl"] label,
+[dir="rtl"] button,
+[dir="rtl"] td, [dir="rtl"] th,
+[dir="rtl"] .zk-t,
+[dir="rtl"] .zk-sub {
+    unicode-bidi: plaintext;
+}
+
+.zk-ltr,
+[data-zk-ltr],
+code {
+    direction: ltr !important;
+    unicode-bidi: isolate !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+.zk-id {
+    direction: ltr !important;
+    unicode-bidi: isolate !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+    max-width: 60vw;
+}
+
+/* ==========================================================================
+   When the page itself is in Arabic
+
+   Letter-spacing is the thing that breaks Arabic on this site: tracking pulls
+   the joined letters apart, so words stop being words and lines run into each
+   other. The site's own classes ask for wide tracking in a dozen places, so in
+   Arabic mode it is switched off everywhere rather than class by class, the
+   line height is opened up so ascenders and descenders cannot touch, and
+   uppercase is dropped because it does nothing for Arabic and distorts the
+   Latin mixed in.
+   ========================================================================== */
+
+html[dir="rtl"] * {
+    letter-spacing: 0 !important;
+    word-spacing: 0 !important;
+    text-transform: none !important;
+    text-rendering: optimizeLegibility;
+}
+
+html[dir="rtl"] {
+    line-height: 1.75;
+}
+
+html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3,
+html[dir="rtl"] h4, html[dir="rtl"] h5, html[dir="rtl"] h6 {
+    line-height: 1.5;
+}
+
+html[dir="rtl"] button,
+html[dir="rtl"] .btn,
+html[dir="rtl"] [class*="tracking"] {
+    letter-spacing: 0 !important;
+}
+
+/* the mood buttons are three to a row and each one holds an emoji and a word.
+   Arabic words are shorter than their English labels but the emoji takes the
+   room, so the label wraps to a second line instead of being cut to "مشغو...". */
+html[dir="rtl"] .vibe-btn span.truncate {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.25;
+    text-align: center;
+}

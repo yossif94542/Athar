@@ -1,0 +1,1650 @@
+/* ==========================================================================
+   The plant, stripped to the idea.
+
+   A streak: every day together is a day, and the living branch grows a leaf
+   for it. The dead branch stays bare. The room keeps the two branches, the
+   day count and English labels, and loses the rest of the chrome.
+
+   Everything here is scoped to the floating plant and the room. Nothing
+   outside them is touched.
+   ========================================================================== */
+
+/* --- the floating plant ------------------------------------------------ */
+
+/* the speech bubble, the touch badge, the sleep badge and the unread dot */
+.zk-pet-speech,
+.zk-pet-touch-badge,
+.zk-pet-sleep-badge,
+.zk-pet-dot {
+    display: none !important;
+}
+
+/* nothing is written beside the orb: the streak is on the pot, inside the
+   plant, so the tag that used to sit under it goes */
+.zk-pet-name-tag {
+    display: none !important;
+}
+
+/* no drifting: it moved only to move */
+.zk-pet-drift-wrap {
+    animation: none !important;
+}
+
+/* the drawing, drawn, in place of the emoji */
+.zk-pet-orb .zk-pet-emoji {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 0;
+}
+
+.zk-pet-orb .zk-pet-emoji .zk-plant-drawing {
+    width: 58px;
+    height: 58px;
+    display: block;
+}
+
+/* the orb is 76px from 760px up, so the drawing grows with it */
+@media (min-width: 760px) {
+    .zk-pet-orb .zk-pet-emoji .zk-plant-drawing {
+        width: 64px;
+        height: 64px;
+    }
+}
+
+/* --- the room ----------------------------------------------------------- */
+
+/* the second copy of the plant in the header, and the eyebrow that repeated
+   the room's name above its title */
+#zk-modal-head-orb,
+.zk-modal-brand .zk-eyebrow {
+    display: none !important;
+}
+
+/* tab icons and the rituals / moments counters */
+#zk-corner-modal .zk-tab-btn > span:first-child,
+#zk-corner-modal .zk-tab-count {
+    display: none !important;
+}
+
+/* the room's own linework: the window shape and the falling light */
+#zk-corner-modal .zk-room-window,
+#zk-corner-modal .zk-room-light-dots {
+    display: none !important;
+}
+
+/* the two footer links (memory leaves, plan blooms) and the time-of-day pill */
+#zk-corner-modal .zk-room-footer-row,
+#zk-corner-modal #zk-btn-time-cycle,
+#zk-corner-modal #zk-room-duo-line {
+    display: none !important;
+}
+
+/* The stage bar, the light meter, the action row and the style studio are
+   kept. They were hidden here without anyone asking for it, and a silent
+   feature removal is not ours to make. */
+/* no sway */
+#zk-corner-modal .zk-plant-svg,
+#zk-corner-modal .zk-plant-drawing {
+    animation: none !important;
+}
+
+/* the room is as tall as what is in it: with the plant stripped back, a fixed
+   88vh sheet is mostly empty */
+#zk-corner-modal .zk-corner-sheet {
+    height: auto;
+}
+
+/* the room itself: one soft ground, no horizon and no window */
+#zk-corner-modal .zk-room-stage {
+    background: rgba(255, 253, 249, 0.62) !important;
+    padding: 18px 14px 14px;
+    min-height: 0;
+}
+
+/* the room's plant, at the size the room gives it */
+#zk-corner-modal .zk-plant-host {
+    width: auto;
+    height: auto;
+    min-height: 0;
+}
+
+/* the drawing is as tall as its stage, so a seed is a small card and a full
+   bush is a tall one. The pot keeps its width and its foot keeps its place. */
+#zk-corner-modal .zk-plant-drawing {
+    width: 200px;
+    height: var(--boxh, 220px);
+    display: block;
+    transition: height 0.46s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+/* the two branches are cards now: their ground, their glyph and their count
+   are set at the foot of this file */
+#zk-corner-modal .zk-branch-pill {
+    font-size: 11.5px;
+    letter-spacing: 0;
+}
+
+#zk-corner-modal .zk-plant-branches-row .zk-branch-pill:hover {
+    transform: translateY(-1px);
+}
+
+/* the line under the moments composer told you which branch you had picked,
+   right next to the branch you had picked */
+#zk-moment-tone-hint {
+    display: none !important;
+}
+
+/* the branch popover keeps the branch, its notes and the way in; the rest of
+   the copy goes */
+#zk-corner-modal + #zk-branch-popover #zk-branch-pop-eyebrow,
+#zk-branch-popover #zk-branch-pop-eyebrow,
+#zk-branch-popover #zk-branch-pop-sub,
+#zk-branch-popover #zk-branch-pop-count,
+#zk-branch-popover .zk-branch-pop-foot {
+    display: none !important;
+}
+
+/* feedback stays, but the tab panels do not fade in */
+#zk-corner-modal .zk-tab-panel.is-active {
+    animation: none !important;
+}
+
+/* the note card no longer carries an avatar or a badge: the name is the only
+   thing above the words */
+#zk-corner-modal .zk-moment-who > span:first-child.zk-avatar-hidden,
+#zk-branch-popover .zk-moment-who > span:first-child.zk-avatar-hidden {
+    display: none !important;
+}
+
+/* --- the two layers ---------------------------------------------------- */
+
+/* the plant is two pictures: the stage it has reached, and the dead branch
+   laid over it while a problem is still unanswered */
+.zk-plant-drawing {
+    position: relative;
+    overflow: visible;
+}
+
+.zk-plant-layers {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.zk-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--w);
+    height: var(--h);
+    transform: translate(var(--dx), var(--dy));
+    transform-origin: 50% 100%;
+    will-change: transform;
+}
+
+.zk-layer img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    -webkit-user-select: none;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* the drawing is cut at the soil row. The pot and its stand are furniture:
+   they are level, they stay level, and they never tip with the plant. Only
+   what is above the soil bends, and it bends from the stem's own foot. */
+.zk-part {
+    position: absolute;
+    inset: 0;
+}
+
+.zk-part-top {
+    clip-path: inset(0 0 calc(100% - var(--soil)) 0);
+    -webkit-clip-path: inset(0 0 calc(100% - var(--soil)) 0);
+    transform-origin: var(--stem) var(--soil);
+    transition: transform 0.9s cubic-bezier(0.22, 0.68, 0.28, 1);
+    will-change: transform;
+}
+
+.zk-part-base {
+    /* a pixel higher than the cut, so the two halves overlap under the join
+       and no hairline of page shows between them */
+    clip-path: inset(calc(var(--soil) - 8px) 0 0 0);
+    -webkit-clip-path: inset(calc(var(--soil) - 8px) 0 0 0);
+}
+
+/* the living plant breathes, a per cent or two, slowly */
+.zk-layer-plant {
+    z-index: 2;
+    animation: zk-breathe 7.5s ease-in-out infinite;
+}
+
+/* the dead branch is a shoot of its own, from the soil, so the pot and the
+   living leaves keep their edges and the branch shows where it clears them */
+.zk-layer-dead {
+    z-index: 1;
+}
+
+@keyframes zk-breathe {
+    0%, 100% { transform: translate(var(--dx), var(--dy)) scale(1); }
+    50%      { transform: translate(var(--dx), var(--dy)) scale(1.015); }
+}
+
+/* a stage it has just reached fades in from slightly below and settles */
+.zk-layer-plant.is-new-stage img {
+    animation: zk-settle 0.46s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
+@keyframes zk-settle {
+    from { opacity: 0; transform: translateY(7px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* the stage that was there a moment ago fades out under the new one */
+.zk-layer.is-ghost {
+    animation: zk-ghost 0.46s ease-out both;
+    pointer-events: none;
+}
+
+@keyframes zk-ghost {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+
+/* the dead branch hangs from its cut end, which is in the soil */
+.zk-layer-dead img {
+    transform-origin: var(--ox) var(--oy);
+    transform: rotate(var(--sag));
+}
+
+/* a problem arrives: the branch swings down into place and stays */
+.zk-layer-dead.is-droop img {
+    animation: zk-dead-droop 0.52s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
+@keyframes zk-dead-droop {
+    from { opacity: 0.45; transform: rotate(calc(var(--sag) - 9deg)); }
+    60%  { opacity: 1; }
+    to   { opacity: 1; transform: rotate(var(--sag)); }
+}
+
+/* a problem is answered: it lifts a little */
+.zk-layer-dead.is-lift img {
+    animation: zk-dead-lift 0.5s ease-out both;
+}
+
+@keyframes zk-dead-lift {
+    from { transform: rotate(var(--sag)); }
+    to   { transform: rotate(calc(var(--sag) - 4deg)); }
+}
+
+/* the last problem is answered: it lifts and fades out of the room */
+.zk-layer-dead.is-retract img {
+    animation: zk-dead-retract 0.5s ease-in both;
+}
+
+@keyframes zk-dead-retract {
+    from { opacity: 1; transform: rotate(var(--sag)) scale(1); }
+    to   { opacity: 0; transform: rotate(-7deg) scale(0.9); }
+}
+
+/* with reduced motion the plant simply is what it is */
+@media (prefers-reduced-motion: reduce) {
+    .zk-layer,
+    .zk-layer img {
+        animation: none !important;
+    }
+    .zk-layer-plant {
+        transform: translate(var(--dx), var(--dy));
+    }
+    .zk-layer-dead img {
+        transform: rotate(var(--sag));
+    }
+    .zk-layer.is-ghost {
+        display: none;
+    }
+    #zk-corner-modal .zk-plant-drawing {
+        transition: none;
+    }
+}
+
+/* ==========================================================================
+   The two branches, as objects
+   Each one is a small card with its own ground and a glyph cut from his own
+   art: a rose bud for the sweet notes, a grey twig for the things to talk
+   about. The words and the count stay inside, legible at phone width.
+   ========================================================================== */
+
+#zk-corner-modal .zk-plant-branches-row {
+    gap: 9px;
+    align-items: stretch;
+}
+
+#zk-corner-modal .zk-plant-branches-row .zk-branch-pill {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: 9px;
+    min-height: 58px;
+    padding: 9px 11px 9px 9px;
+    border-radius: 16px;
+    text-align: left;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+#zk-corner-modal .zk-plant-branches-row .zk-branch-pill.is-sunny {
+    background: linear-gradient(158deg, #FFF9EE 0%, #FCEFDE 100%);
+    border: 1px solid rgba(226, 179, 108, 0.40);
+    color: #7D5324;
+}
+
+#zk-corner-modal .zk-plant-branches-row .zk-branch-pill.is-talk {
+    background: linear-gradient(158deg, #F5F3F8 0%, #EBE8F0 100%);
+    border: 1px solid rgba(164, 150, 184, 0.36);
+    color: #544966;
+}
+
+#zk-corner-modal .zk-branch-glyph {
+    width: 30px;
+    height: 36px;
+    object-fit: contain;
+    object-position: 50% 100%;
+    transform-origin: 50% 88%;
+    will-change: transform;
+}
+
+#zk-corner-modal .zk-branch-pill.is-talk .zk-branch-glyph {
+    height: 30px;
+    object-position: 0% 40%;
+    transform-origin: 12% 30%;
+}
+
+#zk-corner-modal .zk-branch-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    min-width: 0;
+    width: 100%;
+}
+
+#zk-corner-modal .zk-branch-label {
+    max-width: 100%;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#zk-corner-modal .zk-branch-count {
+    display: inline-block;
+    min-width: 17px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.35;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 1px 2px rgba(90, 66, 52, 0.07);
+}
+
+#zk-corner-modal .zk-branch-pill.is-sunny .zk-branch-count { color: #9A6324; }
+#zk-corner-modal .zk-branch-pill.is-talk .zk-branch-count { color: #5D516E; }
+
+/* --- what moves, and only when something changes ------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+
+    /* a sweet note: the bud opens a fraction, the count rolls up, the card warms */
+    @keyframes zk-bud-open {
+        0%   { transform: rotate(-2.5deg) scale(0.93); }
+        42%  { transform: rotate(1.6deg) scale(1.07); }
+        72%  { transform: rotate(-0.4deg) scale(0.995); }
+        100% { transform: rotate(0deg) scale(1); }
+    }
+    @keyframes zk-count-up {
+        0%   { transform: translateY(5px); opacity: 0.25; }
+        100% { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes zk-count-down {
+        0%   { transform: translateY(-5px); opacity: 0.25; }
+        100% { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes zk-card-warm {
+        0%   { box-shadow: 0 0 0 0 rgba(226, 179, 108, 0); }
+        38%  { box-shadow: 0 0 0 4px rgba(226, 179, 108, 0.16), 0 7px 16px rgba(226, 179, 108, 0.16); }
+        100% { box-shadow: 0 0 0 0 rgba(226, 179, 108, 0); }
+    }
+
+    #zk-corner-modal .zk-branch-pill.is-note-added .zk-branch-glyph {
+        animation: zk-bud-open 0.92s cubic-bezier(0.22, 0.68, 0.28, 1) both;
+    }
+    #zk-corner-modal .zk-branch-pill.is-note-added .zk-branch-count {
+        animation: zk-count-up 0.46s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    }
+    #zk-corner-modal .zk-branch-pill.is-sunny.is-note-added {
+        animation: zk-card-warm 1.1s ease-out both;
+    }
+
+    /* a problem: the twig sags a degree and settles, the count rolls down */
+    @keyframes zk-twig-sag {
+        0%   { transform: rotate(0deg) translateY(0); }
+        38%  { transform: rotate(5.5deg) translateY(1.5px); }
+        70%  { transform: rotate(2deg) translateY(0.5px); }
+        100% { transform: rotate(0deg) translateY(0); }
+    }
+
+    #zk-corner-modal .zk-branch-pill.is-problem-added .zk-branch-glyph {
+        animation: zk-twig-sag 0.95s cubic-bezier(0.3, 0.6, 0.3, 1) both;
+    }
+    #zk-corner-modal .zk-branch-pill.is-problem-added .zk-branch-count {
+        animation: zk-count-up 0.46s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    }
+
+    /* the last problem is answered: the twig lifts and fades back to rest */
+    @keyframes zk-twig-lift {
+        0%   { transform: rotate(0deg) translateY(0); opacity: 0.55; }
+        45%  { transform: rotate(-6deg) translateY(-2px); opacity: 1; }
+        100% { transform: rotate(0deg) translateY(0); opacity: 1; }
+    }
+
+    #zk-corner-modal .zk-branch-pill.is-problem-cleared .zk-branch-glyph {
+        animation: zk-twig-lift 1.05s cubic-bezier(0.25, 0.7, 0.3, 1) both;
+    }
+    #zk-corner-modal .zk-branch-pill.is-problem-cleared .zk-branch-count {
+        animation: zk-count-down 0.5s ease-out both;
+    }
+}
+
+/* ==========================================================================
+   The notes themselves, shaped by which branch they came from
+   A sweet note sits on a soft card with one petal corner. A thing to talk
+   about sits squarer and cooler. Same type, same size, different shape.
+   ========================================================================== */
+
+#zk-corner-modal .zk-moment-card.tone-warmth,
+#zk-branch-popover .zk-moment-card.tone-warmth {
+    border-radius: 15px 15px 15px 5px;
+    background: linear-gradient(163deg, #FFFBF4 0%, #FDF2E4 100%);
+    border: 1px solid rgba(226, 179, 108, 0.26);
+    border-left: 3px solid #E9B872;
+}
+
+#zk-corner-modal .zk-moment-card.tone-tender,
+#zk-branch-popover .zk-moment-card.tone-tender {
+    border-radius: 6px;
+    background: linear-gradient(163deg, #F7F5FA 0%, #EDEAF2 100%);
+    border: 1px solid rgba(164, 150, 184, 0.28);
+    border-left: 3px solid #A48FAE;
+}
+
+/* ==========================================================================
+   The rose's mood
+   His drawings, moved. No new art, no marks, no clipart: posture, timing and
+   a little light. The mood is read from the page, so it cannot drift.
+   ========================================================================== */
+
+#zk-corner-modal #zk-plant-svg-host .zk-plant-layers {
+    transform-origin: 50% 92%;
+    transition: transform 0.9s cubic-bezier(0.22, 0.68, 0.28, 1), filter 0.9s ease;
+}
+
+/* sleepy: nobody has been here since yesterday. The plant above the soil
+   slumps and dims a little, and the pot it is standing in does not move. It
+   is not smaller, and nothing has been lost. */
+#zk-corner-modal #zk-plant-svg-host[data-mood="sleepy"] .zk-part-top {
+    transform: rotate(-6deg) skewX(-2.4deg) scale(0.99);
+}
+
+#zk-corner-modal #zk-plant-svg-host[data-mood="sleepy"] .zk-plant-layers {
+    filter: brightness(0.915);
+}
+
+/* anxious: something is still open. The plant leans toward that branch, the
+   pot stays level, and nothing else on the page changes colour or shouts. */
+#zk-corner-modal #zk-plant-svg-host[data-mood="anxious"] .zk-part-top {
+    transform: rotate(-4.6deg);
+}
+
+/* in the anxious state the branch is more present, in his own colour */
+#zk-corner-modal #zk-plant-svg-host[data-mood="anxious"] .zk-layer-dead {
+    transform: scale(1.07);
+    transform-origin: 100% 60%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* happy: a sweet note just landed. The plant opens a fraction and settles.
+       The pot takes the breath, level; the bend is the plant's alone. */
+    @keyframes zk-rose-happy {
+        0%   { transform: scale(1); }
+        38%  { transform: scale(1.035); }
+        72%  { transform: scale(1.008); }
+        100% { transform: scale(1); }
+    }
+    @keyframes zk-rose-happy-bend {
+        0%   { transform: rotate(0deg); }
+        38%  { transform: rotate(1.8deg); }
+        72%  { transform: rotate(-0.6deg); }
+        100% { transform: rotate(0deg); }
+    }
+    #zk-corner-modal #zk-plant-svg-host.is-happy .zk-plant-layers {
+        animation: zk-rose-happy 1.25s cubic-bezier(0.22, 0.68, 0.28, 1) both;
+    }
+    #zk-corner-modal #zk-plant-svg-host.is-happy .zk-part-top {
+        animation: zk-rose-happy-bend 1.25s cubic-bezier(0.22, 0.68, 0.28, 1) both;
+    }
+
+    /* both here on the same day. Not a celebration: the plant turns a little,
+       the way you notice someone has come into the room, and settles again. */
+    @keyframes zk-rose-both {
+        0%   { transform: rotate(0deg); }
+        30%  { transform: rotate(-2.4deg); }
+        62%  { transform: rotate(1.2deg); }
+        100% { transform: rotate(0deg); }
+    }
+    #zk-corner-modal #zk-plant-svg-host.is-both-here .zk-part-top {
+        animation: zk-rose-both 1.7s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+    }
+
+    /* relieved: the last thing to talk about is answered. The plant lifts and
+       lets go, and the branch goes with it. */
+    @keyframes zk-rose-relieved {
+        0%   { transform: translateY(2px); }
+        45%  { transform: translateY(-4px); }
+        100% { transform: translateY(0); }
+    }
+    @keyframes zk-rose-relieved-bend {
+        0%   { transform: rotate(-1.8deg); }
+        45%  { transform: rotate(1deg); }
+        100% { transform: rotate(0deg); }
+    }
+    #zk-corner-modal #zk-plant-svg-host.is-relieved .zk-plant-layers {
+        animation: zk-rose-relieved 1.5s cubic-bezier(0.25, 0.7, 0.3, 1) both;
+    }
+    #zk-corner-modal #zk-plant-svg-host.is-relieved .zk-part-top {
+        animation: zk-rose-relieved-bend 1.5s cubic-bezier(0.25, 0.7, 0.3, 1) both;
+    }
+
+    /* celebrating: a new stage. One full moment, then it settles and stays. */
+    @keyframes zk-rose-celebrate {
+        0%   { transform: scale(1) translateY(0); }
+        22%  { transform: scale(1.055) translateY(-6px); }
+        46%  { transform: scale(1.02) translateY(-2px) rotate(-1.6deg); }
+        68%  { transform: scale(1.03) translateY(-4px) rotate(1.2deg); }
+        100% { transform: scale(1) translateY(0) rotate(0deg); }
+    }
+    @keyframes zk-rose-glow {
+        0%   { opacity: 0; transform: scale(0.86); }
+        30%  { opacity: 0.85; transform: scale(1.02); }
+        100% { opacity: 0; transform: scale(1.14); }
+    }
+
+    #zk-corner-modal #zk-plant-svg-host.is-celebrating .zk-plant-layers {
+        animation: zk-rose-celebrate 2.4s cubic-bezier(0.3, 0.6, 0.25, 1) both;
+    }
+    #zk-corner-modal #zk-plant-svg-host.is-celebrating::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 46%;
+        width: 210px;
+        height: 210px;
+        margin: -105px 0 0 -105px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 226, 168, 0.55) 0%, rgba(255, 226, 168, 0.18) 45%, rgba(255, 226, 168, 0) 70%);
+        pointer-events: none;
+        animation: zk-rose-glow 2.4s ease-out both;
+    }
+}
+
+#zk-corner-modal #zk-plant-svg-host {
+    position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #zk-corner-modal #zk-plant-svg-host .zk-plant-layers {
+        transition: none;
+        animation: none !important;
+    }
+    #zk-corner-modal #zk-plant-svg-host[data-mood="sleepy"] .zk-plant-layers {
+        transform: none;
+        filter: brightness(0.93);
+    }
+    #zk-corner-modal #zk-plant-svg-host[data-mood="anxious"] .zk-plant-layers {
+        transform: none;
+    }
+    #zk-corner-modal #zk-plant-svg-host.is-celebrating::after {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   The note card is paper, not a fill
+   A fibre you can only see if you look, a warm hairline and a soft shadow so
+   it sits on the page, and the branch glyph printed into the sheet instead of
+   stuck on top of it. No ornament anywhere: the material is the design.
+   ========================================================================== */
+
+
+/* the fibre, at three strengths, so the line between paper and pattern can be
+   looked at instead of guessed. --grain-b is the one that ships. */
+:root {
+    --grain-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23f)' opacity='0.10'/%3E%3C/svg%3E");
+    --grain-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23f)' opacity='0.24'/%3E%3C/svg%3E");
+    --grain-c: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23f)' opacity='0.42'/%3E%3C/svg%3E");
+    --grain: var(--grain-b);
+}
+
+#zk-corner-modal .zk-plant-branches-row .zk-branch-pill,
+#zk-corner-modal .zk-moment-card.tone-warmth,
+#zk-corner-modal .zk-moment-card.tone-tender,
+#zk-branch-popover .zk-moment-card.tone-warmth,
+#zk-branch-popover .zk-moment-card.tone-tender {
+    background-image: var(--grain), linear-gradient(158deg, #FFFBF3 0%, #FCF3E7 100%);
+    background-blend-mode: multiply, normal;
+    background-size: 140px 140px, auto;
+    border: 1px solid #DFC7A8;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(126, 90, 68, 0.14), 0 12px 22px -10px rgba(126, 90, 68, 0.55);
+}
+
+#zk-corner-modal .zk-plant-branches-row .zk-branch-pill.is-talk,
+#zk-corner-modal .zk-moment-card.tone-tender,
+#zk-branch-popover .zk-moment-card.tone-tender {
+    background-image: var(--grain), linear-gradient(158deg, #F5F2F8 0%, #EAE6EF 100%);
+    background-blend-mode: multiply, normal;
+    border: 1px solid #CFC3DA;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(96, 82, 112, 0.14), 0 12px 22px -10px rgba(96, 82, 112, 0.52);
+}
+
+/* the glyph is printed into the sheet, not laid on top of it */
+#zk-corner-modal .zk-branch-glyph {
+    opacity: 0.42;
+    mix-blend-mode: multiply;
+    filter: saturate(0.55) brightness(0.9) contrast(0.95);
+}
+
+/* the note's words, and the small line that says who wrote them */
+#zk-corner-modal .zk-moment-card .zk-moment-who span,
+#zk-branch-popover .zk-moment-card .zk-moment-who span {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #A08B7E;
+}
+
+#zk-corner-modal .zk-moment-card > p,
+#zk-branch-popover .zk-moment-card > p {
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.62;
+    letter-spacing: 0.002em;
+    color: #3B2F2A;
+    max-width: 46ch;
+}
+
+#zk-corner-modal .zk-moment-card,
+#zk-branch-popover .zk-moment-card {
+    padding: 15px 16px 16px;
+}
+
+/* his face, on the pot, in the place of the one in the drawing: the size and
+   the drop are worked out from the pot's own eyes, so it lands on the dots
+   rather than near them. It sits level with the pot, never with the plant. */
+#zk-corner-modal #zk-plant-svg-host .zk-face {
+    position: absolute;
+    width: var(--fw);
+    height: var(--fh);
+    left: var(--fx);
+    top: var(--fy);
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Closing a problem. Whoever wrote it is the only one who can close it, and
+   they do it with one tap on a sentence of their own, so the row is quiet
+   pills in the same size as the ack chips that sit beside them. */
+.zk-ready-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.zk-ready-btn,
+.zk-ready-plain {
+    border: 1px solid rgba(182, 134, 148, 0.26);
+    background: #FFFFFF;
+    color: #7B6962;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    min-height: 28px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.zk-ready-btn:hover {
+    background: #FBE9EE;
+    color: #C45173;
+}
+
+/* the fallback is not a fourth button: it is a quiet line under the three */
+.zk-ready-plain {
+    border: 0;
+    background: none;
+    padding: 0 2px;
+    min-height: 0;
+    align-self: center;
+    color: #9E8C85;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.zk-ready-plain:hover {
+    background: none;
+    color: #7B6962;
+}
+
+.zk-waiting-line {
+    margin-top: 6px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #9E8C85;
+}
+
+.zk-accept-bubble {
+    background: #ECF2ED;
+}
+
+/* ==========================================================================
+   To talk about, as a panel of topics.
+   Cream, warm beige, soft brown, and the type doing the work: no illustration,
+   hairline borders, shadows you can barely see. The status is never a control,
+   it is a chip that says what the note already is.
+   ========================================================================== */
+
+/* the sheet sizes itself and rises from the bottom: a short thread is a short
+   sheet, and it only ever grows upward, so nothing jumps under the thumb */
+#zk-branch-popover.is-topics {
+    align-items: flex-end;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics {
+    height: auto;
+    min-height: min(300px, 60vh);
+    max-height: 78vh;
+    background: #FBF7F1;
+    border: 1px solid rgba(122, 96, 78, 0.10);
+    border-radius: 22px;
+    box-shadow: 0 18px 44px rgba(74, 52, 38, 0.10);
+    overflow: hidden;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-branch-pop-head {
+    background: none !important;
+    border-bottom: 1px solid rgba(122, 96, 78, 0.10);
+    padding: 18px 18px 14px;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-eyebrow {
+    display: none;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-branch-pop-title {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #3A2D28;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-branch-pop-sub {
+    display: block !important;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #9C8577;
+    margin-top: 3px;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-branch-pop-body {
+    padding: 16px 16px 18px;
+    background: none;
+    display: flex;
+    flex-direction: column;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-branch-pop-body > * { flex-shrink: 0; }
+
+/* the feed is what holds the topics, so it has to take the height the sheet
+   gives it; only then can an opened topic push its closing controls to the foot */
+#zk-branch-popover .zk-branch-card.is-topics .zk-moments-feed {
+    flex: 1 0 auto;
+    min-height: 0;
+}
+
+/* the composer: two fields that read like a note, not a ticket */
+/* folded: one quiet row, the same weight as the topics label above the list */
+.zk-topic-addrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 4px 2px 14px;
+    background: none;
+    border: 0;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #8A7365;
+    text-align: left;
+    cursor: pointer;
+}
+
+[dir="rtl"] .zk-topic-addrow { text-align: right; }
+.zk-topic-addrow i { font-size: 15px; color: #A08A7C; }
+.zk-topic-addrow:active { opacity: 0.6; }
+
+.zk-topic-cancel {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #A08A7C;
+    background: none;
+    border: 0;
+    padding: 6px 4px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.zk-topic-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.zk-topic-form input,
+.zk-topic-form textarea {
+    width: 100%;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #3A2D28;
+    background: #FFFFFF;
+    border: 1px solid rgba(122, 96, 78, 0.14);
+    border-radius: 13px;
+    padding: 12px 14px;
+    line-height: 1.5;
+    resize: none;
+    outline: none;
+}
+
+.zk-topic-form input { height: 44px; padding: 0 14px; }
+.zk-topic-form input::placeholder,
+.zk-topic-form textarea::placeholder { color: #B3A196; font-weight: 500; }
+.zk-topic-form input:focus,
+.zk-topic-form textarea:focus { border-color: rgba(122, 82, 56, 0.38); }
+
+.zk-topic-form-foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.zk-topic-add {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: #7A5238;
+    border: 0;
+    border-radius: 999px;
+    height: 40px;
+    padding: 0 20px;
+    cursor: pointer;
+}
+
+.zk-topic-add:active { transform: scale(0.98); }
+
+.zk-topic-list-head {
+    display: flex;
+    border-top: 1px solid rgba(122, 96, 78, 0.10);
+    padding-top: 16px;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 26px 2px 10px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #A08A7C;
+}
+
+.zk-topic-count { letter-spacing: 0; font-size: 11px; }
+
+.zk-topic-list { display: flex; flex-direction: column; gap: 8px; }
+
+.zk-topic-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    text-align: left;
+    font-family: 'Quicksand', sans-serif;
+    background: #FFFFFF;
+    border: 1px solid rgba(122, 96, 78, 0.11);
+    border-radius: 15px;
+    padding: 13px 14px;
+    box-shadow: 0 1px 2px rgba(90, 60, 40, 0.04);
+    cursor: pointer;
+}
+
+.zk-topic-card:active { background: #FDFBF8; }
+
+.zk-topic-card-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.zk-topic-who {
+    font-size: 11px;
+    font-weight: 700;
+    color: #7A5238;
+    letter-spacing: 0.01em;
+}
+
+.zk-topic-when { font-size: 10.5px; font-weight: 500; color: #B3A196; }
+
+.zk-topic-card-foot .zk-topic-when {
+    padding-left: 8px;
+    border-left: 1px solid rgba(122, 96, 78, 0.12);
+    line-height: 1.2;
+}
+
+.zk-topic-card-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #3A2D28;
+    line-height: 1.45;
+    /* a title that came from the first line of the details can run long */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.zk-topic-card-foot {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.zk-topic-replies {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #A08A7C;
+}
+
+.zk-topic-replies i { font-size: 13px; }
+
+.zk-topic-chev {
+    margin-left: auto;
+    font-size: 17px;
+    color: #C6B4A8;
+}
+
+/* the status chip: derived, never a control */
+.zk-topic-status {
+    display: inline-flex;
+    align-items: center;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+}
+
+/* open: a bare ring, nothing filled */
+.zk-topic-status.is-open {
+    background: transparent;
+    border-color: rgba(122, 96, 78, 0.30);
+    color: #7A5238;
+    font-weight: 700;
+}
+
+/* discussing: filled, with a dot, so it reads as something live */
+.zk-topic-status.is-discussing {
+    background: #F3E3D2;
+    border-color: rgba(154, 91, 52, 0.18);
+    color: #8C4F28;
+}
+
+.zk-topic-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #B4652F;
+    margin-right: 5px;
+}
+
+[dir="rtl"] .zk-topic-dot { margin-right: 0; margin-left: 5px; }
+
+/* resolved: a tick, and lighter than the rest, because it is finished */
+.zk-topic-status.is-resolved {
+    background: #E7EBE3;
+    border-color: rgba(92, 107, 87, 0.16);
+    color: #4F5E4A;
+}
+
+.zk-topic-status.is-resolved i { font-size: 12px; margin-right: 3px; }
+
+.zk-topic-empty {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #A08A7C;
+    text-align: center;
+    padding: 18px 0 6px;
+}
+
+/* one topic, opened */
+.zk-topic-open {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1 0 auto;
+}
+
+/* the closing controls live at the foot of the sheet, so the thumb always
+   finds them in the same place and the space above them is for the replies */
+.zk-topic-open .zk-ready-row,
+.zk-topic-open .zk-topic-replyform,
+.zk-topic-open .zk-topic-waiting {
+    margin-top: auto;
+    border-top: 1px solid rgba(122, 96, 78, 0.10);
+    padding-top: 14px;
+}
+
+.zk-topic-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    align-self: flex-start;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #A08A7C;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+.zk-topic-back i { font-size: 16px; }
+
+/* right to left: the panel mirrors, nothing is hand-placed */
+[dir="rtl"] .zk-topic-card { text-align: right; }
+[dir="rtl"] .zk-topic-chev { margin-left: 0; margin-right: auto; transform: scaleX(-1); }
+[dir="rtl"] .zk-topic-open { text-align: right; }
+[dir="rtl"] .zk-topic-back { align-self: flex-start; }
+[dir="rtl"] .zk-topic-reply.is-mine {
+    border-bottom-right-radius: 13px;
+    border-bottom-left-radius: 5px;
+}
+[dir="rtl"] .zk-topic-reply.is-theirs {
+    border-bottom-left-radius: 13px;
+    border-bottom-right-radius: 5px;
+}
+
+.zk-topic-open-title {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #3A2D28;
+    line-height: 1.35;
+    margin: 0;
+}
+
+/* the dot between the name and the time is drawn, not typed, so it lands in
+   the same place in both directions */
+.zk-topic-open-meta .zk-topic-open-who::before,
+.zk-topic-open-meta .zk-topic-open-when::before {
+    content: '·';
+    margin-inline-start: 6px;
+    margin-inline-end: 2px;
+    opacity: 0.7;
+}
+
+.zk-topic-open-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: #A08A7C;
+}
+
+.zk-topic-own {
+    border-left: 2px solid rgba(122, 96, 78, 0.18);
+    padding: 2px 0 2px 12px;
+}
+
+[dir="rtl"] .zk-topic-own {
+    border-left: 0;
+    border-right: 2px solid rgba(122, 96, 78, 0.18);
+    padding: 2px 12px 2px 0;
+}
+
+.zk-topic-own-label {
+    display: block;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: #A08A7C;
+    margin-bottom: 4px;
+}
+
+.zk-topic-own p {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #4A3A33;
+    line-height: 1.6;
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.zk-topic-replies-head {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #A08A7C;
+    margin: 6px 0 -2px;
+}
+
+.zk-topic-details {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #4A3A33;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    margin: 2px 0 0;
+}
+
+.zk-topic-replies-list {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.zk-topic-reply {
+    background: #FFFFFF;
+    border: 1px solid rgba(122, 96, 78, 0.11);
+    border-radius: 13px;
+    padding: 10px 12px;
+    max-width: 86%;
+}
+
+/* the two of them on opposite sides, so a short exchange reads as one */
+.zk-topic-reply.is-mine {
+    align-self: flex-end;
+    background: #F5EFE6;
+    border-color: rgba(122, 96, 78, 0.12);
+    border-bottom-right-radius: 5px;
+}
+
+.zk-topic-reply.is-theirs {
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+}
+
+.zk-topic-reply.is-mine.is-close {
+    background: #E7EBE3;
+    border-color: rgba(92, 107, 87, 0.16);
+}
+
+.zk-topic-reply.is-close { background: #F2F4EF; border-color: rgba(92, 107, 87, 0.14); }
+
+.zk-topic-reply-who {
+    display: block;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #7A5238;
+    margin-bottom: 3px;
+}
+
+.zk-topic-reply.is-close .zk-topic-reply-who { color: #5C6B57; }
+
+.zk-topic-reply p {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #3A2D28;
+    line-height: 1.55;
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.zk-topic-waiting {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #A08A7C;
+    margin: 2px 0 0;
+}
+
+.zk-topic-replyform { display: flex; flex-direction: column; gap: 8px; }
+
+.zk-topic-replyform textarea {
+    width: 100%;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #3A2D28;
+    background: #FFFFFF;
+    border: 1px solid rgba(122, 96, 78, 0.14);
+    border-radius: 13px;
+    padding: 11px 13px;
+    line-height: 1.5;
+    resize: none;
+    outline: none;
+}
+
+.zk-topic-send {
+    align-self: flex-end;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: #7A5238;
+    border: 0;
+    border-radius: 999px;
+    height: 36px;
+    padding: 0 18px;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   To talk about, as one surface.
+   The sheet is paper: a single warm tint with the fibre in it. The cards are a
+   step warmer and lighter and rest on it on a shadow, never a white box with a
+   border. Nothing in this panel is white: white on cream is the language of a
+   form, and this is not a form. The hierarchy comes from the type.
+   ========================================================================== */
+
+#zk-branch-popover .zk-branch-card.is-topics {
+    background-color: #F3EADA;
+    background-image: var(--grain);
+    background-blend-mode: multiply;
+    background-size: 140px 140px;
+    border: 0;
+    box-shadow: 0 22px 48px -20px rgba(74, 52, 38, 0.50);
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-branch-pop-head {
+    padding: 20px 18px 16px;
+    border-bottom: 1px solid rgba(122, 96, 78, 0.11);
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-branch-pop-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #33261F;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-branch-pop-sub {
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: #9C8577;
+    margin-top: 6px;
+}
+
+/* the cards: a warmer tint resting on the sheet */
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-card {
+    background: #FBF3E3;
+    border: 0;
+    border-radius: 16px;
+    padding: 14px 15px;
+    box-shadow: 0 1px 1px rgba(122, 96, 78, 0.06), 0 10px 20px -14px rgba(122, 96, 78, 0.65);
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-card:active {
+    background: #F6EBD7;
+    box-shadow: 0 1px 1px rgba(122, 96, 78, 0.05);
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-card-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.38;
+    letter-spacing: -0.005em;
+    color: #33261F;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-open-title {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: #33261F;
+}
+
+/* the status: a mark and a word, never a box */
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-status {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+    gap: 5px;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-status.is-open {
+    color: #8A7365;
+    font-weight: 600;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-status.is-discussing { color: #9A5F33; }
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-status.is-resolved { color: #5A6B54; }
+
+.zk-topic-ring {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    opacity: 0.85;
+    flex: none;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-dot {
+    width: 6px;
+    height: 6px;
+    margin: 0;
+    background: currentColor;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-status.is-resolved i {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* the composer, in the same material as the cards */
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-form input,
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-form textarea {
+    background: #FBF3E3;
+    border: 0;
+    box-shadow: inset 0 0 0 1px rgba(122, 96, 78, 0.05), 0 1px 2px rgba(122, 96, 78, 0.05);
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-form input:focus,
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-form textarea:focus {
+    box-shadow: inset 0 0 0 1px rgba(122, 82, 56, 0.34), 0 1px 2px rgba(122, 96, 78, 0.05);
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-add { color: #FDF7EC; }
+
+/* the conversation, in two warm tints, and the closed one in sage */
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-reply {
+    background: #FBF3E3;
+    border: 0;
+    box-shadow: 0 1px 1px rgba(122, 96, 78, 0.05), 0 8px 16px -12px rgba(122, 96, 78, 0.55);
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-reply.is-mine {
+    background: #F1E4CE;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-reply.is-close,
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-reply.is-mine.is-close {
+    background: #E7EDE0;
+    box-shadow: 0 1px 1px rgba(92, 107, 87, 0.06), 0 8px 16px -12px rgba(92, 107, 87, 0.45);
+}
+
+/* the sentences he can close it with, resting on the sheet like everything else */
+#zk-branch-popover .zk-branch-card.is-topics .zk-ready-btn {
+    background: #FBF3E3;
+    border: 0;
+    color: #6E5A4C;
+    box-shadow: 0 1px 1px rgba(122, 96, 78, 0.06), 0 6px 14px -10px rgba(122, 96, 78, 0.55);
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-ready-btn:hover {
+    background: #F7EDDA;
+    color: #6E5A4C;
+}
+
+/* the hairline between the composer and the topics: no caps, no count */
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-list,
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-empty {
+    border-top: 1px solid rgba(122, 96, 78, 0.11);
+    padding-top: 16px;
+    margin-top: 18px;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-empty {
+    margin-top: 0;
+    border-top: 0;
+    padding-top: 6px;
+}
+
+/* the label above the replies, quiet, in the reader's own case */
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-replies-head {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: #A08A7C;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-own p { font-size: 14px; }
+
+/* the line under the title is part of this panel, so it comes back from the
+   hiding rule above for the topics sheet only */
+#zk-branch-popover .zk-branch-card.is-topics #zk-branch-pop-sub {
+    display: block !important;
+}
+
+/* the close button is part of the surface too: no white disc on paper */
+#zk-branch-popover .zk-branch-card.is-topics .zk-modal-close {
+    background: #FBF3E3;
+    border: 1px solid rgba(122, 96, 78, 0.10);
+    color: #6E5A4C;
+    box-shadow: 0 1px 1px rgba(122, 96, 78, 0.05);
+}
+
+/* the reply box in an opened topic is paper too, not a white card */
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-replyform textarea {
+    background: #FBF3E3;
+    border: 1px solid rgba(122, 96, 78, 0.10);
+    border-radius: 14px;
+    min-height: 64px;
+    box-shadow: inset 0 1px 1px rgba(122, 96, 78, 0.04);
+}
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-replyform textarea::placeholder {
+    color: #A6907F;
+}
+
+/* ==========================================================================
+   Three things the sheet owed: a scrim that dims the modal behind it, one
+   hairline instead of two with a dead band between them, and a fade where
+   the list meets the bottom edge instead of a sliced card.
+   ========================================================================== */
+
+/* the Between us header is still behind this sheet; dim it until it reads as
+   furniture, so the sheet's own X is the only close on the screen */
+#zk-branch-popover.is-topics {
+    background: rgba(43, 36, 39, 0.42);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+/* one rule under the title, then space: the list does not draw a second line
+   of its own, and the add row stops reserving a band under itself */
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-list {
+    border-top: 0;
+    padding-top: 14px;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-addrow {
+    padding-bottom: 6px;
+}
+
+/* the bottom of the sheet is a fade, not a cut: the padding keeps the last
+   card clear of it at rest, and anything scrolled behind it dissolves */
+#zk-branch-popover .zk-branch-card.is-topics .zk-branch-pop-body {
+    padding-bottom: 22px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), rgba(0, 0, 0, 0) 100%);
+}
+
+/* both edges of the list dissolve, not just the bottom: content slides under
+   the header's rule and the sheet's bottom instead of being sliced by them.
+   The extra padding keeps the add row and the last card clear of both fades
+   when nothing is scrolled. */
+#zk-branch-popover .zk-branch-card.is-topics .zk-branch-pop-body {
+    padding-top: 22px;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, #000 14px, #000 calc(100% - 16px), rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, #000 14px, #000 calc(100% - 16px), rgba(0, 0, 0, 0) 100%);
+}
+
+/* ==========================================================================
+   The light comes from the sheet.
+   The panel was beige on beige: nothing in it was lighter than anything else,
+   so there was no light and it read heavy. Now the sheet is the lightest paper
+   in the app, the cream moves to the slips that rest on it, and one living
+   colour - the dusty rose from his own pot, the same pink the Plant tab
+   already uses (#C45173) - carries the three places that are alive: the
+   button you press, the Discussing mark, and her side of the conversation.
+   ========================================================================== */
+:root {
+    /* the fibre, at 60% of the strength it shipped at */
+    --grain-d: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23f)' opacity='0.145'/%3E%3C/svg%3E");
+    --zk-paper: #FFFCF6;
+    --zk-slip: #F7EEDE;
+    --zk-rose: #C45173;
+    --zk-rose-text: #BE4C6D;
+    --zk-rose-wash: #FBECF1;
+}
+
+/* the sheet: warm off-white paper catching light, with a lighter grain */
+#zk-branch-popover .zk-branch-card.is-topics {
+    background-color: var(--zk-paper);
+    background-image: var(--grain-d);
+    background-blend-mode: multiply;
+    background-size: 140px 140px;
+    box-shadow: 0 24px 54px -22px rgba(74, 52, 38, 0.44);
+}
+
+/* the slips: cream, resting on the paper */
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-card,
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-reply,
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-form input,
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-form textarea,
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-replyform textarea,
+#zk-branch-popover .zk-branch-card.is-topics .zk-ready-btn,
+#zk-branch-popover .zk-branch-card.is-topics .zk-modal-close {
+    background: var(--zk-slip);
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-card {
+    box-shadow: 0 1px 2px rgba(122, 96, 78, 0.07), 0 12px 22px -16px rgba(122, 96, 78, 0.60);
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-card:active {
+    background: #F1E6D2;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-ready-btn:hover {
+    background: #F2E7D3;
+}
+
+/* her side of the conversation is the warm one, so the two sides are told
+   apart by colour and not by a border */
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-reply.is-theirs {
+    background: var(--zk-rose-wash);
+    box-shadow: 0 1px 1px rgba(196, 81, 115, 0.08), 0 8px 16px -12px rgba(196, 81, 115, 0.45);
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-reply.is-mine {
+    background: var(--zk-slip);
+}
+
+/* Discussing is the live state, so it is the one that carries the colour.
+   Open stays a quiet ring, Resolved stays the sage tick. */
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-status.is-discussing {
+    color: var(--zk-rose-text);
+}
+
+/* the two things he is meant to press stop being the heaviest colour in the
+   panel and start being alive */
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-add,
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-send {
+    min-width: 88px;
+    padding: 0 18px;
+    background: var(--zk-rose);
+    color: #FFF9F5;
+    border: 0;
+    box-shadow: 0 6px 14px -8px rgba(196, 81, 115, 0.75);
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-add:hover,
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-send:hover {
+    background: #BA4A6B;
+}
+
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-add:active,
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-send:active {
+    background: #AE4563;
+}
+
+/* the gap between the add row and the first slip is space, not a band: the
+   list kept its old top margin when it lost its second hairline */
+#zk-branch-popover .zk-branch-card.is-topics .zk-topic-list {
+    margin-top: 0;
+    padding-top: 12px;
+}

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Athar · Sign in</title>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="sanctuary-engine.js"></script>
+    <script src="account.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Color+Emoji&display=swap"
+        rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--color-paper);
+            font-family: 'Poppins', 'Cairo', sans-serif;
+            height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .c {
+            width: 100%;
+            max-width: 380px;
+            padding: 25px 20px;
+            text-align: center;
+        }
+        .logo {
+            width: 100px;
+            height: 100px;
+            background: #fff;
+            border: 2px solid rgba(233,30,99,0.25);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .logo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        .logo.logo-fallback { background: linear-gradient(135deg, #F06292, #E91E63); border-color: transparent; }
+        .logo.logo-fallback span { color: #fff; font-weight: 900; font-size: 52px; letter-spacing: -2px; line-height: 1; }
+        h1 { color: var(--color-accent); font-size: 36px; font-weight: 900; letter-spacing: -1px; }
+        .sub { font-family: 'Dancing Script', cursive; color: #999; font-size: 18px; margin-bottom: 25px; }
+        .lbl { display: block; text-align: left; font-size: 10px; font-weight: 900; color: var(--color-accent); margin-left: 12px; margin-bottom: 4px; letter-spacing: 1px; }
+        .w { margin-bottom: 15px; }
+        .i {
+            width: 100%;
+            background: #fff;
+            border-radius: 25px;
+            padding: 16px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--color-accent);
+            border: none;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.02);
+            outline: none;
+        }
+        .i::placeholder { color: var(--color-accent-soft); }
+        .btn {
+            width: 100%;
+            background: var(--color-accent);
+            color: #fff;
+            border-radius: 25px;
+            padding: 16px;
+            font-size: 17px;
+            font-weight: 800;
+            margin-top: 8px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(180, 67, 47, 0.28);
+        }
+        .btn:active { transform: scale(0.96); }
+        .btn:disabled { opacity: 0.6; }
+        .st { min-height: 20px; margin-top: 15px; font-size: 12px; font-weight: 700; color: var(--color-accent); }
+        .seg {
+            display: flex; gap: 4px; background: rgba(233,30,99,0.07); border-radius: 999px;
+            padding: 4px; margin: 2px 0 20px;
+        }
+        .seg button {
+            flex: 1; border: 0; background: transparent; border-radius: 999px; padding: 10px 0;
+            font-family: inherit; font-size: 11px; font-weight: 900; letter-spacing: 1px;
+            text-transform: uppercase; color: #b9a29c; cursor: pointer;
+        }
+        .seg button.on { background: var(--color-accent); color: #fff; }
+        .fieldmsg {
+            min-height: 16px; margin: 6px 0 0 12px; font-size: 11.5px; font-weight: 700;
+            line-height: 1.4; color: var(--color-accent); text-align: left;
+        }
+        .shake { animation: s 0.4s; }
+        @keyframes s { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+        @keyframes fi { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+        .gbtn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #fff;
+            color: #2A211C;
+            border: 1.5px solid rgba(42,33,28,0.14);
+            border-radius: 25px;
+            padding: 15px 16px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+        }
+        .gbtn:active { transform: scale(0.97); }
+        .gbtn:disabled { opacity: 0.55; }
+        .gbtn svg { width: 20px; height: 20px; flex: 0 0 auto; }
+        .ordivider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 18px 0 16px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #c9b8c0;
+            text-transform: uppercase;
+        }
+        .ordivider:before, .ordivider:after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(180, 67, 47, 0.18);
+        }
+        .acct { text-align: left; }
+        .acct-line { font-size: 13px; font-weight: 700; color: #6b5a52; margin-bottom: 4px; }
+        .acct-line strong { color: #2A211C; word-break: break-all; }
+        .acct-note { font-size: 11px; font-weight: 600; color: #9c8a83; margin-bottom: 14px; line-height: 1.5; }
+        .linkbtn {
+            background: none;
+            border: none;
+            padding: 10px 0 0;
+            font-size: 12px;
+            font-weight: 800;
+            color: #b4432f;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .join, .invite { margin-top: 18px; padding-top: 16px; border-top: 1px dashed rgba(233,30,99,0.18); }
+        .invite { margin-top: 14px; }
+        .invite .lbl, .join .lbl { margin-left: 0; }
+        .invite .i { margin-bottom: 8px; }
+        .join .lbl { margin-left: 0; }
+        .join .i { margin-bottom: 8px; }
+        .joinbtn {
+            width: 100%;
+            background: #2A211C;
+            color: #FBF7F2;
+            border: none;
+            border-radius: 25px;
+            padding: 13px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .c { animation: fi 0.6s ease-out; }
+    </style>
+    <link rel="stylesheet" href="type.css?v=1">
+<link rel="stylesheet" href="arabic.css?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="athar-logo-navy-32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="athar-logo-navy-512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="athar-logo-navy-180.png">
+    <script src="arabic-runs.js?v=1" defer></script>
+</head>
+<body>
+<div class="c">
+    <div class="brandline">
+        <img class="logo" src="athar-logo-navy-512.png" alt="Athar">
+        <h1 class="brand-wordmark brand-wordmark--lg"></h1>
+    </div>
+    <p class="sub">Our little secret world</p>
+    <button type="button" id="google-btn" class="gbtn">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.1 17.7 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.2-.4-4.6H24v9.1h12.4c-.5 2.9-2.1 5.3-4.5 6.9l7.1 5.5c4.1-3.8 6.5-9.4 6.5-16.9z"/>
+            <path fill="#FBBC05" d="M10.4 28.6a14.5 14.5 0 0 1 0-9.3l-7.8-6.1a24 24 0 0 0 0 21.5l7.8-6.1z"/>
+            <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.1-5.5c-2 1.4-4.6 2.2-8.8 2.2-6.3 0-11.7-3.6-13.6-8.4l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/>
+        </svg>
+        Continue with Google
+    </button>
+
+    <div id="account-state" class="acct" style="display:none;">
+        <p class="acct-line">Signed in as <strong id="acct-email"></strong></p>
+        <p class="acct-note">Your design, your cards and your orders are saved to this account. Sign in with the same Gmail on any phone and they are there.</p>
+        <p class="acct-note">Your vault code is <strong id="acct-vault"></strong>. Give it to your partner with their Gmail below.</p>
+        <button type="button" id="acct-continue" class="btn">Open my vault</button>
+        <div class="invite">
+            <label class="lbl" for="invite-email">PARTNER'S GMAIL</label>
+            <input type="email" id="invite-email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" class="i" placeholder="their gmail">
+            <button type="button" id="invite-btn" class="joinbtn">Add them to my vault</button>
+        </div>
+        <button type="button" id="acct-signout" class="linkbtn">Sign out</button>
+    </div>
+
+    <div class="seg" id="authseg" role="tablist" aria-label="Sign in or create">
+        <button type="button" data-mode="signin" class="on" role="tab" aria-selected="true">Sign in</button>
+        <button type="button" data-mode="create" role="tab" aria-selected="false">Create</button>
+    </div>
+
+    <p id="from-vault-note" style="display:none;margin:0 0 14px;font-size:13px;line-height:1.55;color:#6B5B52;background:#FFF6EC;border:1px solid #F3D9C2;border-radius:14px;padding:12px 14px">
+        This link opens a vault that belongs to two people. It opens by itself only in a browser that is already signed in to that vault, or as the master. Sign in here to open it.
+    </p>
+
+    <form id="f">
+        <div class="w"><label class="lbl" for="u">NAME</label><input type="text" id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="your name" class="i">
+            <p class="fieldmsg" id="u-msg" role="status" aria-live="polite"></p>
+        </div>
+        <div class="w"><label class="lbl" for="p">PASSWORD</label><input type="password" id="p" name="password" autocomplete="current-password" placeholder="your password" class="i"></div>
+        <button type="submit" id="b" class="btn">Enter our world</button>
+    </form>
+
+    <form id="su-f" hidden>
+        <div class="w"><label class="lbl" for="su-him">YOUR NAME</label><input type="text" id="su-him" name="username" autocomplete="username" class="i" dir="auto" autocapitalize="words" maxlength="40"></div>
+        <div class="w"><label class="lbl" for="su-partner">YOUR PARTNER'S NAME</label><input type="text" id="su-partner" name="partner" class="i" dir="auto" autocapitalize="words" maxlength="40"></div>
+        <div class="w"><label class="lbl" for="su-vault">THE NAME OF YOUR VAULT</label><input type="text" id="su-vault" name="vault" class="i" dir="auto" autocapitalize="words" maxlength="40"></div>
+        <div class="w"><label class="lbl" for="su-pass">PASSWORD</label><input type="password" id="su-pass" name="new-password" class="i" autocomplete="new-password" maxlength="72"></div>
+        <button type="submit" id="su-b" class="btn">Create our vault</button>
+        <p class="fieldmsg" id="su-msg" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="join" id="join-block" style="display:none;">
+        <label class="lbl" for="join-code">YOUR PARTNER'S VAULT CODE</label>
+        <input type="text" id="join-code" name="vault-code" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" class="i" placeholder="the code they sent you">
+        <button type="button" id="join-btn" class="joinbtn">Join their vault</button>
+    </div>
+</div>
+<script>
+var f=document.getElementById('f'),s=document.getElementById('u-msg'),c=document.querySelector('.c'),b=document.getElementById('b');
+var busy=false,slowTimer=null;
+function setButton(on){
+    b.disabled=on;
+    b.textContent=on?'Signing in...':'Enter our world';
+}
+function showError(msg){
+    s.textContent=msg; s.style.color='var(--color-accent)';
+    c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+    setTimeout(function(){c.classList.remove('shake')},500);
+}
+/* One card, one form: the switch decides which one is on screen. */
+function authMode(mode){
+    var create=(mode==='create');
+    var seg=document.getElementById('authseg');
+    if(seg){
+        Array.prototype.forEach.call(seg.querySelectorAll('button'),function(btn){
+            var on=(btn.dataset.mode===(create?'create':'signin'));
+            btn.classList.toggle('on',on);
+            btn.setAttribute('aria-selected',on?'true':'false');
+        });
+    }
+    if(f) f.hidden=create;
+    var su=document.getElementById('su-f');
+    if(su) su.hidden=!create;
+    if(s) s.textContent='';
+    var suMsg=document.getElementById('su-msg');
+    if(suMsg) suMsg.textContent='';
+    var focusEl=create?document.getElementById('su-him'):document.getElementById('u');
+    if(focusEl){ try{ focusEl.focus(); }catch(e){} }
+}
+(function(){
+    var seg=document.getElementById('authseg');
+    if(!seg) return;
+    seg.addEventListener('click',function(e){
+        var btn=e.target.closest('[data-mode]');
+        if(btn) authMode(btn.dataset.mode);
+    });
+})();
+function friendlyError(err){
+    // Nothing the provider says ever reaches the screen: its strings carry account
+    // existence and raw JSON, and neither belongs under the button.
+    var code=(err&&err.code)?String(err.code):'';
+    var m=(err&&err.message)?String(err.message):'';
+    if(err&&err.noAccount) return 'No vault with that name yet. Tap Create above.';
+    if(err&&err.masterAuthFailed) return 'That is the master name, but the password was not accepted.';
+    if(code==='auth/too-many-requests') return 'Too many tries. Wait a few minutes and try again.';
+    if(code==='auth/network-request-failed') return 'The connection dropped. Check it and try again.';
+    if(code==='auth/weak-password') return 'That password is short. Use at least 8 characters.';
+    if(code==='auth/email-already-in-use') return 'That name already has a vault. Sign in instead.';
+    if(code==='auth/invalid-email') return 'That name cannot be used. Try letters and numbers.';
+    if(code==='auth/user-disabled') return 'That account is switched off.';
+    if(/invalid password|wrong-password|invalid-credential|invalid-login-credentials|user-not-found|no user record|INVALID_LOGIN_CREDENTIALS|auth\/invalid|auth\/wrong/i.test(code+' '+m)){
+        return 'That name or password didn\'t work. Check it and try again.';
+    }
+    return 'Sign-in did not go through. Try again in a moment.';
+}
+window.addEventListener('load',function(){
+    localStorage.removeItem('zekra_lock_status');
+    // A vault session can outlive its Firebase Auth session. When that happens the
+    // user is sent back here, so put their name back in the box and ask only for the
+    // password.
+    try{
+        var s=(window.SanctuaryEngine&&SanctuaryEngine.getCurrentUser)?SanctuaryEngine.getCurrentUser():null;
+        var uEl=document.getElementById('u');
+        if(s&&uEl&&!uEl.value){uEl.value=s.partnerName||s.id||'';}
+    }catch(e){}
+    var t=new URLSearchParams(window.location.search).get('t');
+    if(t){
+        b.disabled=true; b.textContent='Signing in...';
+        SanctuaryEngine.loginWithToken(t).then(function(){window.location.href='vault.html'+(window.location.search||'')}).catch(function(e){
+            b.disabled=false; b.textContent='Enter our world'; s.textContent=e.message;
+        });
+    }
+});
+/* --- CREATE ACCOUNT ------------------------------------------------------
+   An explicit door. Sign-in no longer invents an account when a password is
+   mistyped, because with enumeration protection a missing account and a wrong
+   password are the same answer, and guessing between them is how typos become
+   accounts. */
+(function(){
+    var form=document.getElementById('su-f');
+    if(!form) return;
+    form.addEventListener('submit',async function(e){
+        e.preventDefault();
+        var him=document.getElementById('su-him').value.trim();
+        var partner=document.getElementById('su-partner').value.trim();
+        var vault=document.getElementById('su-vault').value.trim();
+        var pass=document.getElementById('su-pass').value;
+        var msg=document.getElementById('su-msg');
+        var btn=document.getElementById('su-b');
+        var say=function(t,bad){ msg.textContent=t; msg.style.color= bad ? 'var(--color-accent)' : '#4caf50'; };
+        if(!him||!partner||!vault||!pass) return say('All four are needed.',true);
+        if(him.toLowerCase()===partner.toLowerCase()) return say('Those are the same name. Two different people, please.',true);
+        if(pass.length<8) return say('Use at least 8 characters.',true);
+        btn.disabled=true; btn.textContent='Creating...'; say('',false);
+        var email=(window.SanctuaryEngine&&SanctuaryEngine.authEmailFor)?SanctuaryEngine.authEmailFor(him):(him.toLowerCase().replace(/[^a-z0-9]/g,'')+'@zekra.app');
+        var folder=him.toLowerCase();
+        try{
+            var cred=await firebase.auth().createUserWithEmailAndPassword(email,pass);
+            var uid=cred.user.uid;
+            var pv=await SanctuaryEngine.hashSecret(pass);
+            await firebase.database().ref('users/'+folder).set({
+                /* no role here: the rules only let the master write a role, and a
+                   vault without one is an ordinary vault everywhere. Writing it was
+                   what made every sign-up fail with permission_denied. */
+                u: him, uid: uid, created: Date.now(),
+                settings: {
+                    partnerA: him, partnerB: partner, locked: false, sd: '',
+                    ownerUid: uid,
+                    /* the account names its own address as the owner, which is what
+                       the create rule checks; 'a' is the slot the rules read, 'google'
+                       keeps the older deployed rule working too */
+                    authEmails: { a: email, google: email },
+                    dualAuth: { a_u: him, a_pv: pv, b_u: partner, b_pv: pv }
+                }
+            });
+            /* both names resolve to this vault, so either partner can sign in by name */
+            var lk=function(x){ return SanctuaryEngine.toLookupKey(x); };
+            var rec=function(name,side){ return { folder: folder, side: side, name: name, authEmail: email, owner: email, pv: pv }; };
+            await Promise.all([
+                firebase.database().ref('admin_recovery/partner_lookup/'+lk(him)).set(rec(him,'A')),
+                firebase.database().ref('admin_recovery/partner_lookup/'+lk(partner)).set(rec(partner,'B'))
+            ]);
+            localStorage.setItem('zekra_session_id',JSON.stringify({id:folder,uid:uid,role:'user',side:'A',partnerName:partner,lastLogin:Date.now()}));
+            try{ SanctuaryEngine.recordSession(folder,'A'); }catch(e){}
+            localStorage.setItem('userRole','user');
+            say('Vault created. Opening it...',false);
+            setTimeout(function(){ window.location.replace('vault.html'+(window.location.search||'')); },400);
+        }catch(err){
+            /* a buyer who cannot create a vault is the loudest failure there is */
+            try{ if(window.zkError) zkError.capture('auth', err, {component:'create vault', severity:'critical'}); }catch(e){}
+            btn.disabled=false; btn.textContent='Create our vault';
+            say(friendlyError(err),true);
+        }
+    });
+})();
+
+f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(busy)return;
+    var u=document.getElementById('u').value.trim(),pw=document.getElementById('p').value.trim();
+    if(!u||!pw){
+        showError(!u&&!pw?'Enter your name and password to continue.':(!u?'Enter your name to continue.':'Enter your password to continue.'));
+        return;
+    }
+    busy=true; setButton(true); s.textContent=''; s.style.color='var(--color-accent)';
+    var settled=false;
+    function done(){ settled=true; busy=false; setButton(false); if(slowTimer){clearTimeout(slowTimer); slowTimer=null;} }
+    // Never leave the button spinning: if the sign-in call never settles, say so.
+    slowTimer=setTimeout(function(){
+        if(settled)return;
+        done();
+        showError('Sign-in is taking too long. Check your connection and try again.');
+    },15000);
+    SanctuaryEngine.login(u,pw).then(function(result){
+        if(settled)return;
+        done();
+        s.textContent='Welcome back'; s.style.color='#4caf50';
+        try{
+            var _sess=(window.SanctuaryEngine&&SanctuaryEngine.getCurrentUser)?SanctuaryEngine.getCurrentUser():null;
+            if(_sess&&_sess.id&&_sess.role!=='master') SanctuaryEngine.recordSession(_sess.id,_sess.side);
+        }catch(e){}
+        // Carry any card link (?v=, side=, n=) across sign-in.
+        var carry = window.location.search || '';
+        var target = 'vault.html' + carry;
+        if (result && result.role === 'master') target = 'vault.html' + carry + '#hq';
+        setTimeout(function(){window.location.replace(target)},300);
+    }).catch(function(err){
+        if(settled)return;
+        done();
+        try{ if(window.zkError) zkError.capture('auth', err, {component:'sign in', severity:'warning'}); }catch(e){}
+        showError(friendlyError(err));
+    });
+});
+
+// --- GOOGLE SIGN-IN -------------------------------------------------------
+// Continue with Google, then hand the customer to the vault. The account
+// record (accounts/<uid>) is what carries their design, cards and orders to
+// another device.
+var gbtn=document.getElementById('google-btn');
+var acctState=document.getElementById('account-state');
+var acctEmail=document.getElementById('acct-email');
+var acctContinue=document.getElementById('acct-continue');
+var acctSignout=document.getElementById('acct-signout');
+var joinBlock=document.getElementById('join-block');
+var joinBtn=document.getElementById('join-btn');
+var joinCode=document.getElementById('join-code');
+var acctVault=document.getElementById('acct-vault');
+var inviteEmail=document.getElementById('invite-email');
+var inviteBtn=document.getElementById('invite-btn');
+
+function goVault(){ window.location.replace('vault.html' + (window.location.search || '')); }
+function showAccount(acc){
+    if(!acc) return;
+    acctEmail.textContent=acc.email||'';
+    if(acctVault) acctVault.textContent=acc.vaultId||'';
+    acctState.style.display='block';
+    gbtn.style.display='none';
+    joinBlock.style.display='block';
+}
+function hideAccount(){
+    acctState.style.display='none';
+    gbtn.style.display='flex';
+    joinBlock.style.display='none';
+}
+
+if(window.ZekraAccount){
+    window.ZekraAccount.restore().then(function(acc){
+        if(acc) showAccount(acc); else hideAccount();
+    });
+    gbtn.addEventListener('click',function(){
+        gbtn.disabled=true;
+        s.textContent=''; s.style.color='var(--color-accent)';
+        window.ZekraAccount.signIn().then(function(acc){
+            if(acc) goVault();
+            // Popup blocked: the page is being sent to Google and comes back here.
+        }).catch(function(err){
+            try{ if(window.zkError) zkError.capture('auth', err, {component:'google sign in', severity:'warning'}); }catch(e){}
+            gbtn.disabled=false;
+            showError(window.ZekraAccount.friendlyError(err));
+        });
+    });
+    acctContinue.addEventListener('click',goVault);
+    inviteBtn.addEventListener('click',function(){
+        var email=(inviteEmail.value||'').trim();
+        if(!email){ showError('Enter their Gmail first.'); return; }
+        inviteBtn.disabled=true;
+        s.textContent=''; s.style.color='var(--color-accent)';
+        window.ZekraAccount.invitePartner(email).then(function(){
+            inviteBtn.disabled=false;
+            inviteEmail.value='';
+            s.textContent='Added. Now send them your vault code and they can join with that Gmail.';
+            s.style.color='#4caf50';
+        }).catch(function(err){
+            inviteBtn.disabled=false;
+            showError(err && err.message ? err.message : 'Could not save that invite.');
+        });
+    });
+    acctSignout.addEventListener('click',function(){
+        acctSignout.disabled=true;
+        window.ZekraAccount.signOut();
+    });
+    joinBtn.addEventListener('click',function(){
+        var code=(joinCode.value||'').trim();
+        if(!code){ showError('Enter the vault code you were sent.'); return; }
+        joinBtn.disabled=true;
+        s.textContent='';
+        window.ZekraAccount.claimVault(code).then(function(){
+            joinBtn.disabled=false;
+            goVault();
+        }).catch(function(err){
+            joinBtn.disabled=false;
+            showError(err && err.message ? err.message : 'Could not join that vault.');
+        });
+    });
+}
+</script>
+<script>
+/* the language the invite page asked for travels here, so a guest who chose
+   Arabic on the invitation does not land on an English form */
+(function () {
+    function paint() {
+        try {
+            var l = localStorage.getItem('zk_lang');
+            if (window.ZK_I18N && l) window.ZK_I18N.set(l);
+        } catch (e) { }
+    }
+    paint();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
+})();
+</script>
+<script src="error-collector.js" defer></script>
+<script>
+(function(){try{var q=new URLSearchParams(location.search);if(q.get('from')!=='vault')return;
+var el=document.getElementById('from-vault-note');if(el)el.style.display='';
+try{history.replaceState({},document.title,location.pathname);}catch(e){}}catch(e){}})();
+</script>
+</body>
+</html>

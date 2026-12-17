@@ -1,0 +1,21 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "**/.*",
+      "**/node_modules/**",
+      "archive/**",
+      "server.ps1",
+      "run_server.bat",
+      "lab-preview.*",
+      "database.rules.json",
+      "**/*.rules.json",
+      "sanctuary-engine-old.js"
+    ]
+  },
+  "database": {
+    "rules": "database.rules.json"
+  }
+}

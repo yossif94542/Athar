@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Athar · Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arabic.css?v=3">
+
+<style>
+:root{--paper:#FDFCF0;--card:#FFFFFF;--ink:#2A211C;--ink2:#4A423D;--ink3:#8A8179;--line:#E9ECF1;--acc:#B4552D;--acc-dk:#8F3F1C}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{min-height:100dvh;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 22px;box-shadow:0 18px 50px rgba(16,24,40,.08)}
+.brand{font-size:15px;font-weight:700;letter-spacing:0;color:var(--acc-dk);margin:0 0 18px}
+h1{font-size:23px;line-height:1.4;margin:0 0 8px;font-weight:700}
+p.sub{margin:0 0 20px;color:var(--ink2);font-size:13.5px;line-height:1.7}
+label{display:block;margin:0 0 14px}
+label span{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--ink3);margin:0 0 6px}
+input{width:100%;border:1px solid var(--line);background:#FBFAF7;border-radius:14px;padding:13px 14px;font:inherit;font-size:15px;color:var(--ink);outline:none;min-width:0}
+input:focus{border-color:var(--acc);background:#fff}
+button{width:100%;border:0;border-radius:14px;padding:15px 16px;font:inherit;font-size:14px;font-weight:700;background:var(--acc);color:#fff;margin-top:6px;cursor:pointer}
+button:disabled{background:#EFEDEA;color:#A9A29C;cursor:not-allowed}
+.msg{margin:12px 0 0;font-size:13px;line-height:1.7;color:var(--ink2)}
+.msg.err{color:#B42318}
+.msg.ok{color:#2E7D5B;font-weight:700}
+.hint{margin:6px 0 0;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.hide{display:none}
+.lang-row{display:flex;gap:8px;margin:0 0 18px}
+.zk-lang-btn{flex:1;padding:10px 12px;border-radius:14px;border:1px solid var(--line,#eadfe3);background:#fff;color:var(--ink,#2A211C);font:600 13px/1 'Noto Sans Arabic',sans-serif;cursor:pointer}
+.zk-lang-btn.on{background:var(--acc,#C45173);border-color:var(--acc,#C45173);color:#fff}
+.foot{margin:22px 0 0;font-size:11px;color:var(--ink3)}
+</style>
+    <link rel="icon" type="image/png" sizes="32x32" href="athar-logo-navy-32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="athar-logo-navy-512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="athar-logo-navy-180.png">
+    <script src="arabic-runs.js?v=1" defer></script>
+</head>
+<body>
+<main class="card">
+  <p class="brand" id="c-brand">Athar</p>
+
+  <div id="view-loading">
+    <h1 id="c-loading-title">One moment</h1>
+    <p class="sub" id="c-loading-line">Checking your invitation.</p>
+  </div>
+
+  <style>
+    .vaultbox{background:#FFFDFA;border:1px solid #EAE2D8;border-radius:14px;padding:12px 14px;margin-bottom:14px;text-align:left}
+    .vaultbox .vlbl{display:block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#7A6E66;margin-bottom:4px}
+    .vaultbox .vname{font-size:17px;font-weight:800;color:#2A211C;word-break:break-word}
+  </style>
+  <div id="view-form" class="hide">
+    <h1 id="c-title">You are invited</h1>
+
+    <p class="sub" id="c-line">Your name, and a password you choose. That is all we need from you.</p>
+    <div class="lang-row">
+    </div>
+    <form id="invite-form" autocomplete="off" novalidate>
+      <label><span id="c-l-him">Your name</span><input id="f-him" name="him" dir="auto" maxlength="40" autocapitalize="words" required></label>
+      <label><span id="c-l-pass">Your password</span><input id="f-pass" name="pass" type="password" autocomplete="new-password" maxlength="72" required>
+        <p class="hint" id="c-pass-hint">At least 8 characters. This is what protects everything inside.</p>
+      </label>
+      <button id="f-send" type="submit">Open our vault</button>
+      <p class="msg" id="f-msg"></p>
+    </form>
+  </div>
+
+  <div id="view-wait" class="hide">
+    <h1 id="c-wait-title">We have your name</h1>
+    <p class="sub" id="c-wait-line"></p>
+    <p class="foot" id="c-wait-foot">Leave this page as it is, or come back with the same link.</p>
+  </div>
+
+  <div id="view-done" class="hide">
+    <h1 id="c-done-title">That is us</h1>
+    <p class="sub" id="d-line"></p>
+    <p class="foot" id="c-done-foot">You can close this page.</p>
+  </div>
+
+  <div id="view-bad" class="hide">
+    <h1 id="b-title">This link is not valid</h1>
+    <p class="sub" id="b-line"></p>
+  </div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+(function () {
+  var COPY = {
+    en: {
+      brand: 'Athar',
+      loadingTitle: 'One moment', loadingLine: 'Checking your invitation.',
+      title: 'You are invited',
+
+      line: 'Your name, and a password you choose. That is all we need from you.',
+      lHim: 'Your name', lPartner: "Your partner's name", lVault: 'The name of your vault', lPass: 'Your password',
+      join: 'Join', waitTitle: 'We have your name',
+      waitLine: 'When the other person finishes, the vault opens by itself, named after the two of you. Do not open this link again.',
+      waitFoot: 'Leave this page as it is, or come back with the same link.',
+      joinLine: 'You are joining ', doneFirst: 'We have your name. The vault opens when the other person finishes.',
+      passHint: 'At least 8 characters. This is what protects everything inside.',
+      send: 'Open our vault', sending: 'Opening...',
+      doneTitle: 'That is us', doneFoot: 'You can close this page.',
+      done: 'We have your name. Your vault is being opened; you will sign in with your name and the password you chose.',
+      badTitle: 'This link is not valid', badLine: 'The invitation was not found. Ask for a fresh one.', noVault: 'This link does not name a vault. Ask for a fresh one.',
+      usedTitle: 'This link has been used', usedLine: 'The vault is already open. Sign in the usual way.',
+      claimedLine: 'We have your name. Your vault is being opened; you will sign in with your name and the password you chose.',
+      revokedTitle: 'This link was cancelled',
+      revokedLine: 'It does not work any more. Ask the card owner for a new one.',
+      expiredTitle: 'This link has expired',
+      expiredLine: 'It is past its time. Ask the card owner for a new one.',
+      sideB: 'This link is for the second person: your own name and a password you choose.',
+      needAll: 'Your name and a password are needed.',
+      needName: 'Write your name first, at least two letters.',
+      firstLine: 'You are the first one. The vault opens when the other person finishes too.',
+      joinTail: '. The vault will be named after the two of you, and you can change that name later.',
+      rules: 'The database refused this. The invite rules have not been deployed to the project yet, and that has to happen first.',
+      weak: 'That password is short. Use at least 8 characters.',
+      taken: 'That name is already taken. Try another.',
+      failed: 'That did not go through. Try again.', offline: 'The page could not reach the vault service. Try again in a moment.'
+    }
+  };
+  /* the language is asked first, before the name and the password, and the
+     answer travels with the claim so the vault can open in it */
+  var LANG = 'en';
+  /* one language, English: the picker is gone */
+  var T = COPY[LANG];
+  var set = function (id, text) { var el = document.getElementById(id); if (el) el.textContent = text; };
+  function paint() {
+    T = COPY[LANG];
+    document.documentElement.setAttribute('dir', LANG === 'ar' ? 'rtl' : 'ltr');
+    document.documentElement.setAttribute('lang', LANG);
+    set('c-loading-title', T.loadingTitle); set('c-loading-line', T.loadingLine);
+    set('c-title', T.title); set('c-line', T.line);
+    set('c-l-him', T.lHim); set('c-l-pass', T.lPass);
+    set('c-wait-title', T.waitTitle); set('c-wait-foot', T.waitFoot);
+    set('c-pass-hint', T.passHint); set('c-done-foot', T.doneFoot);
+    var send = document.getElementById('f-send');
+    if (send) send.textContent = T.send;
+    var brand = document.getElementById('c-brand');
+    if (brand) brand.textContent = T.brand;
+    document.querySelectorAll('.zk-lang-btn').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-l') === LANG);
+    });
+  }
+  window.zkPickLang = function (l) {
+    LANG = l === 'ar' ? 'ar' : 'en';
+    try { localStorage.setItem('zk_lang', LANG); } catch (e) { }
+    paint();
+  };
+  paint();
+
+  var show = function (id) {
+    ['view-loading', 'view-form', 'view-wait', 'view-done', 'view-bad'].forEach(function (v) {
+      var el = document.getElementById(v);
+      if (el) el.classList.toggle('hide', v !== id);
+    });
+  };
+  var bad = function (title, line) { set('b-title', title); set('b-line', line); show('view-bad'); };
+  var token = (new URLSearchParams(location.search).get('t') || '').replace(/[^A-Za-z0-9]/g, '');
+  if (!token) { bad(T.badTitle, T.badLine); return; }
+  if (!window.firebase || !firebase.auth) { bad(T.badTitle, T.offline); return; }
+
+  /* Same verifier the vault uses: PBKDF2-SHA256, 120000 rounds, 16-byte salt.
+     Only the verifier leaves this page, never the password itself. */
+  function verifier(plain) {
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    var enc = new TextEncoder().encode(plain);
+    return crypto.subtle.importKey('raw', enc, 'PBKDF2', false, ['deriveBits'])
+      .then(function (key) { return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: salt, iterations: 120000, hash: 'SHA-256' }, key, 256); })
+      .then(function (bits) {
+        var b64 = function (u8) { var s = ''; for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); };
+        return 'pbkdf2$120000$' + b64(salt) + '$' + b64(new Uint8Array(bits));
+      });
+  }
+
+  /* what kind of device opened this, so the console can say the link was used
+     and not only that it was claimed. Written once, on the first open. */
+  function markOpened(inv) {
+    try {
+      if (inv && inv.opened) return;
+      var ua = navigator.userAgent || '';
+      var device = /iPhone|iPad|iPod/.test(ua) ? 'iPhone' : (/Android/.test(ua) ? 'Android' : (/Macintosh/.test(ua) ? 'Mac' : (/Windows/.test(ua) ? 'Windows' : 'Browser')));
+      ref.child('opened').set({ at: Date.now(), device: device, ua: ua.slice(0, 160) }).catch(function () {});
+    } catch (e) {}
+  }
+
+  var ref = firebase.database().ref('invites/' + token);
+  var form = document.getElementById('invite-form');
+  var him = document.getElementById('f-him');
+  var pw = document.getElementById('f-pass');
+  var btn = document.getElementById('f-send');
+  var fail = function (m) { set('f-msg', m || ''); };
+  /* the room needs a session in local storage; the invitee has already
+     earned it, so write the same one login.html writes and go in */
+  function writeSession(partnerName) {
+    try {
+      var user = firebase.auth().currentUser || {};
+      localStorage.setItem('zekra_session_id', JSON.stringify({
+        id: vaultId(), uid: user.uid || '', role: 'user', side: mySide,
+        partnerName: partnerName || '', lastLogin: Date.now()
+      }));
+      localStorage.setItem('userRole', 'user');
+    } catch (e) { }
+  }
+  function enterRoom(partnerName) {
+    writeSession(partnerName);
+    setTimeout(function () { location.replace('vault.html'); }, 250);
+  }
+  /* the first of the two has nothing to enter yet: watch for the vault
+     the other one builds and take them in the moment it exists */
+  function watchForVault(partnerName) {
+    var tries = 0;
+    var tick = function () {
+      if (tries++ > 150) return;
+      firebase.database().ref('users/' + vaultId()).once('value').then(function (snap) {
+        if (snap && snap.exists()) { enterRoom(partnerName); return; }
+        setTimeout(tick, 4000);
+      }).catch(function () { setTimeout(tick, 4000); });
+    };
+    setTimeout(tick, 2000);
+  }
+  function signIn(email, pass) {
+    return firebase.auth().createUserWithEmailAndPassword(email, pass).catch(function (err) {
+      if (err && err.code === 'auth/email-already-in-use') return firebase.auth().signInWithEmailAndPassword(email, pass);
+      throw err;
+    });
+  }
+
+  /* The vault has an id of its own, made from the invite token, so it is the same
+     for both people and never changes when they rename the vault. The name they
+     see ("Yossif and Judy") is only a label. */
+  /* the id the master typed when he made the invite, or the generated one */
+  var typedVaultId = '';
+  function vaultId() { return typedVaultId || ('v' + token); }
+  function sideOf(x) { return x === 'B' ? 'B' : 'A'; }
+  var mySide = sideOf(new URLSearchParams(location.search).get('s'));
+  var otherSide = mySide === 'A' ? 'B' : 'A';
+
+  function lk(n) {
+    return String(n || '').trim().toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40);
+  }
+  /* the same rule as SanctuaryEngine.authEmailFor: lowercase, letters and
+     digits only, and a hex form when a name has neither, so the address an
+     account is made with here is the address the sign-in page will use */
+  function mailOf(n) {
+    var raw = String(n == null ? '' : n);
+    var slug = raw.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!slug) {
+      var hex = '';
+      for (var i = 0; i < raw.length && hex.length < 16; i++) hex += raw.charCodeAt(i).toString(16);
+      slug = 'u_' + (hex || 'user');
+    }
+    return slug.slice(0, 32) + '@zekra.app';
+  }
+
+  ref.once('value').then(function (snap) {
+    var inv = snap.val();
+    if (!inv) return bad(T.badTitle, T.badLine);
+    if (inv.vaultId) typedVaultId = String(inv.vaultId);
+    if (inv.state === 'revoked') return bad(T.badTitle, T.revoked || 'This link was cancelled.');
+    if (inv.expiresAt && Date.now() > inv.expiresAt) return bad(T.badTitle, T.expired || 'This link expired.');
+    if (inv.state === 'done') return bad(T.usedTitle, T.usedLine);
+    markOpened(inv);
+
+
+    var claims = inv.claims || {};
+    if (claims[mySide]) return bad(T.usedTitle, T.usedLine);
+    var other = claims[otherSide] || null;
+
+    var line = document.getElementById('c-line');
+    if (line) {
+      line.textContent = other && other.him
+        ? (T.joinLine || 'You are joining ') + other.him + (T.joinTail || '')
+        : (T.firstLine || 'You are the first one.');
+    }
+    show('view-form');
+  }).catch(function (err) {
+    if (err && /permission_denied|PERMISSION_DENIED/i.test(String(err.code || '') + ' ' + String(err.message || ''))) {
+      return bad(T.badTitle, T.rules || 'The database refused this.');
+    }
+    bad(T.badTitle, T.badLine);
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    if (btn.disabled) return;
+    var name = String(him.value || '').trim();
+    var pass = String(pw.value || '');
+    if (name.length < 2) return fail(T.needName);
+    if (pass.length < 8) return fail(T.weak);
+    btn.disabled = true;
+    btn.textContent = T.working || '...';
+    fail('');
+
+    var db = firebase.database();
+    var email = mailOf(name);
+    var myPv = null, myUid = null;
+    var nameA = '', nameB = '';   // the two names, for the room's greeting below
+
+    signIn(email, pass).then(function (cred) {
+      myUid = cred.user.uid;
+      return verifier(pass);
+    }).then(function (pv) {
+      myPv = pv;
+      /* the claim is written once, per side; the other side cannot overwrite it */
+      return db.ref('invites/' + token + '/claims/' + mySide).transaction(function (cur) {
+        if (cur) return;                       // already taken
+        return { him: name, at: Date.now(), pv: pv, uid: myUid, side: mySide, lang: LANG };
+      });
+    }).then(function (res) {
+      if (!res.committed) throw new Error('used');
+      /* so both of them can sign in by their own name later */
+      return db.ref('admin_recovery/partner_lookup/' + lk(name)).set({
+        folder: vaultId(), side: mySide, name: name, authEmail: email,
+        owner: email, pv: myPv, at: Date.now()
+      }).catch(function () { /* lookup is a convenience, never a blocker */ });
+    }).then(function () {
+      return ref.child('claims').once('value');
+    }).then(function (cs) {
+      var claims = cs.val() || {};
+      var a = claims.A, b = claims.B;
+      if (!a || !b) {                                  // the second one builds it
+        set('c-wait-line', T.waitLine);
+        return 'wait';
+      }
+
+      nameA = a.him; nameB = b.him;
+      var vaultName = nameA + ' and ' + nameB;
+      var writerIsB = (mySide === 'B');
+      var data = {
+        u: vaultName,
+        uid: myUid,
+        created: Date.now(),
+        data: { n: vaultName, w: 'Our story starts here.', bg: '#FCE4EC', coins: 0 },
+        settings: {
+          ownerUid: myUid,
+          vaultName: vaultName,
+          /* each person's language, as they chose it on their own link */
+          lang: { a: (a.lang === 'ar' ? 'ar' : 'en'), b: (b.lang === 'ar' ? 'ar' : 'en') },
+          partnerA: nameA,
+          partnerB: nameB,
+          locked: false,
+          sd: '',
+          dualAuth: { a_u: nameA, a_pv: a.pv, b_u: nameB, b_pv: b.pv },
+          authEmails: {
+            a: mailOf(nameA),
+            b: mailOf(nameB),
+            google: writerIsB ? mailOf(nameB) : mailOf(nameA),
+            googleB: writerIsB ? mailOf(nameA) : mailOf(nameB)
+          }
+        }
+      };
+      /* A transaction cannot build the vault. It reads the folder before it
+         writes, and the rules refuse a read of a folder that does not exist
+         yet: a folder is readable only once its settings.authEmails name you.
+         So the first claim on a fresh id failed with permission_denied and the
+         vault was never written. A plain set is what the rules allow; a read is
+         used only to see whether the other side got there first. */
+      var vaultRef = db.ref('users/' + vaultId());
+      var vaultIsThere = function () {
+        return vaultRef.once('value').then(function (s) {
+          return !!(s && s.exists());
+        }, function () {
+          return false;                        // refused means "not ours yet"
+        });
+      };
+      return vaultIsThere().then(function (built) {
+        if (built) return 'exists';            // never overwrite a vault
+        return vaultRef.set(data).then(function () { return 'created'; }, function (err) {
+          /* the other link was finished a moment earlier: its ownerUid cannot
+             be replaced by a second writer, so the write is refused. If the
+             vault is now readable, it is ours and we go in. */
+          return vaultIsThere().then(function (nowThere) {
+            if (nowThere) return 'exists';
+            throw err;
+          });
+        });
+      }).then(function (outcome) {
+        return ref.child('state').set('claimed').catch(function () {}).then(function () { return outcome; });
+      });
+    }).then(function (outcome) {
+      /* They proved the password by making the account with it, so the room
+         opens for them here instead of sending them back to sign in again.
+         Same session shape login.html writes, so the room and the console
+         read the same thing. */
+      var myName = mySide === 'A' ? nameA : nameB;
+      var theirName = mySide === 'A' ? nameB : nameA;
+      if (outcome === 'wait') {
+        show('view-wait');
+        watchForVault(theirName);
+        return;
+      }
+      show('view-done');
+      enterRoom(theirName);
+    }).catch(function (err) {
+      btn.disabled = false;
+      btn.textContent = T.join || 'Join';
+      if (err && err.message === 'used') return bad(T.usedTitle, T.usedLine);
+      if (err && err.message === 'weak') return fail(T.weak);
+
+      if (err && /email-already-in-use/.test(err.code || '')) return fail(T.taken || 'That name is taken. Try another.');
+      /* the account call only answers on the site's own address; say so
+         instead of leaving a client with "try again" forever */
+      if (err && (err.code === 'auth/internal-error' || err.code === 'auth/network-request-failed')) {
+        return fail('This page is open at ' + location.origin + ', and account sign-up only works on the site\'s own address. Open the link again from https://yossif94542.github.io/zekra/ .');
+      }
+      if (err && /permission_denied|PERMISSION_DENIED/i.test(String(err.code || '') + ' ' + String(err.message || ''))) {
+        return fail(T.rules || 'The database refused this.');
+      }
+      fail((T.failed || 'That did not work.') + (err && err.code ? ' (' + err.code + ')' : ''));
+    });
+  });
+
+})();
+</script>
+<script src="error-collector.js" defer></script>
+</body>
+</html>

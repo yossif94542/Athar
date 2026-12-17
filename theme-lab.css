@@ -1,0 +1,757 @@
+/* ==========================================================================
+   Three themes for the vault.
+
+   Nothing in this file applies unless <html> carries data-zk-theme, and the
+   default (no attribute) is the page exactly as it is. Each theme is a whole
+   idea, not a recolour: its own ground, its own two or three faces, its own
+   one radius, one shadow, one accent, and its own amount of air.
+
+   The numbers each theme keeps:
+   - two or three font families, each with one job
+   - one radius for cards, one for pills
+   - one shadow, or none
+   - a flat or single-gradient ground, the motif once at most
+   - one accent, used a few times
+   - no more than one uppercase label per screen
+   ========================================================================== */
+
+/* shared: the theme switcher lives in the admin, so it never shows on the page */
+.zk-theme-pick {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 18px;
+}
+
+.zk-theme-pick button {
+    flex: 1;
+    border: 1px solid rgba(0, 0, 0, .10);
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px 6px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    color: #3A2D28;
+    cursor: pointer;
+    line-height: 1.25;
+}
+
+.zk-theme-pick button small {
+    display: block;
+    font-size: 9px;
+    font-weight: 600;
+    opacity: .55;
+    margin-top: 3px;
+}
+
+.zk-theme-pick button.on {
+    border-color: #B4432F;
+    color: #B4432F;
+    box-shadow: inset 0 0 0 1px #B4432F;
+}
+
+/* ==========================================================================
+   1. PAPER AND INK
+   Warm off-white ground, near-black type, one serif for feeling. The card is
+   not a box: it dissolves into the page and is separated by hairlines.
+   ========================================================================== */
+html[data-zk-theme="paper"],
+html[data-zk-theme="paper"] body {
+    background-color: #F7F3EC !important;
+    background-image: radial-gradient(120% 70% at 50% 0%, #FBF8F2 0%, #F7F3EC 60%) !important;
+    color: #17140F;
+}
+
+/* the page's own ground layer (the tiled hearts) is switched off; the theme's
+   single gradient is the ground */
+html[data-zk-theme="paper"] body::before {
+    background: none !important;
+    background-image: none !important;
+}
+
+[data-zk-theme="paper"] #app-v {
+    --p-ink: #17140F;
+    --p-soft: #6B6259;
+    --p-line: rgba(23, 20, 15, .16);
+    --p-accent: #8C3A2A;
+    padding-left: 26px !important;
+    padding-right: 26px !important;
+}
+
+[data-zk-theme="paper"] #d-zone {
+    gap: 72px;
+}
+
+/* type: Quicksand for the headings, Inter for everything that is read */
+[data-zk-theme="paper"] #ui-n,
+[data-zk-theme="paper"] .f-ser,
+[data-zk-theme="paper"] #ui-story-text {
+    font-family: 'Quicksand', 'Nunito', sans-serif !important;
+    font-weight: 600 !important;
+    letter-spacing: -.02em !important;
+}
+
+[data-zk-theme="paper"] #ui-n {
+    color: var(--p-ink) !important;
+    font-size: 54px !important;
+    line-height: .98 !important;
+}
+
+[data-zk-theme="paper"] #ui-story-text {
+    color: var(--p-accent) !important;
+    font-style: italic !important;
+    font-size: 40px !important;
+}
+
+[data-zk-theme="paper"] #app-v,
+[data-zk-theme="paper"] #app-v p,
+[data-zk-theme="paper"] #app-v span,
+[data-zk-theme="paper"] #app-v div,
+[data-zk-theme="paper"] #app-v button,
+[data-zk-theme="paper"] #app-v input,
+[data-zk-theme="paper"] #app-v h2,
+[data-zk-theme="paper"] #app-v h3,
+[data-zk-theme="paper"] #app-v h4 {
+    font-family: 'Inter', 'Cairo', sans-serif;
+}
+
+/* the card dissolves: no fill, no border, no shadow, hairlines instead */
+[data-zk-theme="paper"] #app-v .s-box,
+[data-zk-theme="paper"] #app-v .g-card,
+[data-zk-theme="paper"] #app-v .g-pink,
+[data-zk-theme="paper"] #smart-player-container {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 2px !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--p-line) !important;
+    padding: 26px 0 0 !important;
+}
+
+[data-zk-theme="paper"] #app-v .s-box::after {
+    content: "";
+    display: block;
+    border-top: 1px solid var(--p-line);
+    margin-top: 26px;
+}
+
+/* the section labels lose their caps: sentence case, small, quiet */
+[data-zk-theme="paper"] #app-v .uppercase {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--p-soft) !important;
+}
+
+/* one accent, on the few things worth pointing at */
+[data-zk-theme="paper"] #app-v .bg-pink-500,
+[data-zk-theme="paper"] #app-v .bg-\[\#FF7096\],
+[data-zk-theme="paper"] #app-v button.bg-pink-500 {
+    background: var(--p-accent) !important;
+    color: #FBF8F2 !important;
+    border-radius: 999px !important;
+}
+
+[data-zk-theme="paper"] #app-v .text-pink-400,
+[data-zk-theme="paper"] #app-v .text-pink-500,
+[data-zk-theme="paper"] #app-v .text-rose-500,
+[data-zk-theme="paper"] #app-v .text-rose-600 {
+    color: var(--p-accent) !important;
+}
+
+[data-zk-theme="paper"] #app-v .bg-white,
+[data-zk-theme="paper"] #app-v .bg-white\/30,
+[data-zk-theme="paper"] #app-v .bg-white\/50,
+[data-zk-theme="paper"] #app-v .bg-white\/75,
+[data-zk-theme="paper"] #app-v .bg-gray-50 {
+    background: transparent !important;
+}
+
+/* the pill: the only rounded thing left */
+[data-zk-theme="paper"] #app-v .rounded-full {
+    border-radius: 999px !important;
+    border-color: var(--p-line) !important;
+    background: transparent !important;
+}
+
+/* ==========================================================================
+   2. NIGHT
+   Deep ground, warm light type, one amber accent. Nothing is framed: the photo
+   and the card glow instead of sitting in a box.
+   ========================================================================== */
+html[data-zk-theme="night"],
+html[data-zk-theme="night"] body {
+    background-color: #12100E !important;
+    background-image: radial-gradient(120% 70% at 50% 0%, #1D1814 0%, #12100E 60%) !important;
+    color: #F3EADD;
+}
+
+html[data-zk-theme="night"] body::before {
+    background: none !important;
+    background-image: none !important;
+}
+
+[data-zk-theme="night"] #app-v {
+    --n-ink: #F3EADD;
+    --n-soft: #A99C8B;
+    --n-line: rgba(243, 234, 221, .14);
+    --n-accent: #E0A03C;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+}
+
+[data-zk-theme="night"] #d-zone {
+    gap: 68px;
+}
+
+[data-zk-theme="night"] #ui-n,
+[data-zk-theme="night"] #app-v h2,
+[data-zk-theme="night"] #app-v h3,
+[data-zk-theme="night"] #app-v h4 {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -.03em !important;
+    color: var(--n-ink) !important;
+}
+
+[data-zk-theme="night"] #ui-n {
+    font-size: 52px !important;
+    line-height: 1 !important;
+}
+
+[data-zk-theme="night"] #ui-story-text {
+    font-family: 'Quicksand', 'Nunito', sans-serif !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+    color: var(--n-accent) !important;
+    font-size: 38px !important;
+}
+
+[data-zk-theme="night"] #app-v,
+[data-zk-theme="night"] #app-v p,
+[data-zk-theme="night"] #app-v span,
+[data-zk-theme="night"] #app-v div,
+[data-zk-theme="night"] #app-v button,
+[data-zk-theme="night"] #app-v input {
+    font-family: 'Inter', sans-serif;
+    color: var(--n-ink);
+}
+
+[data-zk-theme="night"] #app-v .s-box,
+[data-zk-theme="night"] #app-v .g-card,
+[data-zk-theme="night"] #smart-player-container {
+    background: rgba(255, 240, 220, .05) !important;
+    border: 1px solid var(--n-line) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 0 44px rgba(224, 160, 60, .10) !important;
+    padding: 22px !important;
+}
+
+[data-zk-theme="night"] #app-v .g-pink {
+    background: rgba(224, 160, 60, .10) !important;
+    border-color: transparent !important;
+}
+
+/* the photo glows rather than sitting in a white frame */
+[data-zk-theme="night"] #app-v img,
+[data-zk-theme="night"] #app-v .scard,
+[data-zk-theme="night"] #app-v video {
+    filter: saturate(1.05) brightness(1.02);
+    border-radius: 22px !important;
+}
+
+[data-zk-theme="night"] #app-v .uppercase {
+    text-transform: none !important;
+    letter-spacing: .04em !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: var(--n-soft) !important;
+}
+
+[data-zk-theme="night"] #app-v .text-pink-400,
+[data-zk-theme="night"] #app-v .text-pink-500,
+[data-zk-theme="night"] #app-v .text-rose-500,
+[data-zk-theme="night"] #app-v .text-rose-600,
+[data-zk-theme="night"] #app-v .text-gray-500,
+[data-zk-theme="night"] #app-v .text-gray-600 {
+    color: var(--n-soft) !important;
+}
+
+[data-zk-theme="night"] #app-v .bg-pink-500,
+[data-zk-theme="night"] #app-v .bg-\[\#FF7096\] {
+    background: var(--n-accent) !important;
+    color: #1A1410 !important;
+    border-radius: 999px !important;
+}
+
+[data-zk-theme="night"] #app-v .bg-white,
+[data-zk-theme="night"] #app-v .bg-white\/30,
+[data-zk-theme="night"] #app-v .bg-white\/50,
+[data-zk-theme="night"] #app-v .bg-white\/75,
+[data-zk-theme="night"] #app-v .bg-gray-50 {
+    background: rgba(255, 240, 220, .04) !important;
+}
+
+[data-zk-theme="night"] #app-v .rounded-full {
+    border-radius: 999px !important;
+}
+
+[data-zk-theme="night"] #app-v .rounded-\[30px\],
+[data-zk-theme="night"] #app-v .rounded-\[20px\] {
+    border-radius: 22px !important;
+}
+
+/* ==========================================================================
+   3. CLAY AND OLIVE
+   Warm sand ground, ink type, olive accent, and a heavier, squarer hand than
+   anything else on the site. Rules instead of boxes, small radii, no shadow.
+   ========================================================================== */
+html[data-zk-theme="clay"],
+html[data-zk-theme="clay"] body {
+    background-color: #E9DFD0 !important;
+    background-image: linear-gradient(180deg, #EFE6D8 0%, #E9DFD0 55%, #E2D5C1 100%) !important;
+    color: #2B2118;
+}
+
+html[data-zk-theme="clay"] body::before {
+    background: none !important;
+    background-image: none !important;
+}
+
+[data-zk-theme="clay"] #app-v {
+    --c-ink: #2B2118;
+    --c-soft: #6B5B49;
+    --c-line: rgba(43, 33, 24, .18);
+    --c-accent: #B4552F;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+}
+
+[data-zk-theme="clay"] #d-zone {
+    gap: 68px;
+}
+
+/* two faces: Quicksand for the name and the line that carries feeling, Inter
+   for everything that is read. No caps, no tracking. */
+[data-zk-theme="clay"] #ui-n,
+[data-zk-theme="clay"] #app-v h2,
+[data-zk-theme="clay"] #app-v h3,
+[data-zk-theme="clay"] #app-v h4,
+[data-zk-theme="clay"] .f-ser {
+    font-family: 'Quicksand', sans-serif !important;
+    font-weight: 700 !important;
+    letter-spacing: -.03em !important;
+    color: var(--c-ink) !important;
+    text-transform: none !important;
+}
+
+[data-zk-theme="clay"] #ui-n {
+    font-size: 52px !important;
+    line-height: 1.0 !important;
+}
+
+[data-zk-theme="clay"] #ui-story-text {
+    font-family: 'Quicksand', sans-serif !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+    color: var(--c-accent) !important;
+    font-size: 31px !important;
+    letter-spacing: -.01em !important;
+}
+
+[data-zk-theme="clay"] #app-v,
+[data-zk-theme="clay"] #app-v p,
+[data-zk-theme="clay"] #app-v span,
+[data-zk-theme="clay"] #app-v div,
+[data-zk-theme="clay"] #app-v button,
+[data-zk-theme="clay"] #app-v input {
+    font-family: 'Inter', sans-serif;
+}
+
+/* a card is a slab of clay: filled, rounded, no border, one soft shadow */
+[data-zk-theme="clay"] #app-v .s-box,
+[data-zk-theme="clay"] #app-v .g-card,
+[data-zk-theme="clay"] #smart-player-container {
+    background: #F3EBDE !important;
+    border: 0 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 10px 24px rgba(43, 33, 24, .07) !important;
+    padding: 22px !important;
+}
+
+[data-zk-theme="clay"] #app-v .g-pink {
+    background: #E7DAC4 !important;
+    border: 0 !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+}
+
+[data-zk-theme="clay"] #app-v img,
+[data-zk-theme="clay"] #app-v video {
+    border-radius: 10px !important;
+}
+
+[data-zk-theme="clay"] #app-v .uppercase {
+    text-transform: none !important;
+    letter-spacing: .01em !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    color: var(--c-soft) !important;
+}
+
+[data-zk-theme="clay"] #app-v .text-pink-400,
+[data-zk-theme="clay"] #app-v .text-pink-500,
+[data-zk-theme="clay"] #app-v .text-rose-500,
+[data-zk-theme="clay"] #app-v .text-rose-600 {
+    color: var(--c-accent) !important;
+}
+
+[data-zk-theme="clay"] #app-v .bg-pink-500,
+[data-zk-theme="clay"] #app-v .bg-\[\#FF7096\] {
+    background: var(--c-accent) !important;
+    color: #F8F1E6 !important;
+    border-radius: 12px !important;
+}
+
+[data-zk-theme="clay"] #app-v .bg-white,
+[data-zk-theme="clay"] #app-v .bg-white\/30,
+[data-zk-theme="clay"] #app-v .bg-white\/50,
+[data-zk-theme="clay"] #app-v .bg-white\/75,
+[data-zk-theme="clay"] #app-v .bg-gray-50 {
+    background: #F3EBDE !important;
+}
+
+[data-zk-theme="clay"] #app-v .rounded-full {
+    border-radius: 999px !important;
+}
+
+[data-zk-theme="clay"] #app-v .rounded-\[30px\],
+[data-zk-theme="clay"] #app-v .rounded-\[20px\] {
+    border-radius: 12px !important;
+}
+
+/* --- the floating furniture follows the theme too ----------------------
+   The plant, its name tag and the sketchbook handle sit outside #app-v, so
+   without this they stay pink on a page that is no longer pink. */
+[data-zk-theme="paper"] #sk-h,
+[data-zk-theme="night"] #sk-h,
+[data-zk-theme="clay"] #sk-h {
+    background: transparent !important;
+    border-color: currentColor !important;
+}
+
+[data-zk-theme="paper"] #sk-h i { color: #17140F !important; }
+[data-zk-theme="night"] #sk-h i { color: #E0A03C !important; }
+[data-zk-theme="clay"] #sk-h i { color: #B4552F !important; }
+
+[data-zk-theme="paper"] .zk-pet-orb {
+    background: #F7F3EC !important;
+    border-color: rgba(23, 20, 15, .28) !important;
+    box-shadow: none !important;
+}
+
+[data-zk-theme="night"] .zk-pet-orb {
+    background: #1D1814 !important;
+    border-color: rgba(224, 160, 60, .45) !important;
+    box-shadow: 0 0 26px rgba(224, 160, 60, .18) !important;
+}
+
+[data-zk-theme="clay"] .zk-pet-orb {
+    background: #F2E8D7 !important;
+    border-color: rgba(36, 28, 20, .35) !important;
+    box-shadow: none !important;
+}
+
+[data-zk-theme="paper"] .zk-pet-name-tag {
+    background: #F7F3EC !important;
+    color: #17140F !important;
+    border-color: rgba(23, 20, 15, .18) !important;
+    box-shadow: none !important;
+}
+
+[data-zk-theme="night"] .zk-pet-name-tag {
+    background: #1D1814 !important;
+    color: #F3EADD !important;
+    border-color: rgba(243, 234, 221, .18) !important;
+    box-shadow: none !important;
+}
+
+[data-zk-theme="clay"] .zk-pet-name-tag {
+    background: #F2E8D7 !important;
+    color: #241C14 !important;
+    border-color: rgba(36, 28, 20, .2) !important;
+    box-shadow: none !important;
+}
+
+/* muted text keeps its contrast on the new grounds */
+[data-zk-theme="paper"] #ui-msg,
+[data-zk-theme="paper"] #app-v .text-gray-500,
+[data-zk-theme="paper"] #app-v .text-gray-600,
+[data-zk-theme="paper"] #app-v .text-\[\#8F8F8F\] {
+    color: #6B6259 !important;
+}
+
+[data-zk-theme="clay"] #ui-msg,
+[data-zk-theme="clay"] #app-v .text-gray-500,
+[data-zk-theme="clay"] #app-v .text-gray-600,
+[data-zk-theme="clay"] #app-v .text-\[\#8F8F8F\] {
+    color: #5A4B3A !important;
+}
+
+/* --- the wordmark and its badge take the theme's accent ----------------- */
+[data-zk-theme="paper"] #zekra-logo span { color: #17140F !important; }
+[data-zk-theme="night"] #zekra-logo span { color: #E0A03C !important; }
+[data-zk-theme="clay"] #zekra-logo span { color: #B4552F !important; }
+
+[data-zk-theme="paper"] #zekra-logo #nav-logo-icon,
+[data-zk-theme="night"] #zekra-logo #nav-logo-icon,
+[data-zk-theme="clay"] #zekra-logo #nav-logo-icon {
+    background: transparent !important;
+    border-color: currentColor !important;
+}
+
+[data-zk-theme="paper"] #zekra-logo #nav-logo-icon i { color: #8C3A2A !important; }
+[data-zk-theme="night"] #zekra-logo #nav-logo-icon i { color: #E0A03C !important; }
+[data-zk-theme="clay"] #zekra-logo #nav-logo-icon i { color: #B4552F !important; }
+
+[data-zk-theme="paper"] #zekra-logo span[class*="bg-pink"],
+[data-zk-theme="night"] #zekra-logo span[class*="bg-pink"],
+[data-zk-theme="clay"] #zekra-logo span[class*="bg-pink"] {
+    background: transparent !important;
+    border-color: currentColor !important;
+    opacity: .7;
+}
+
+/* --- the couple's accent, wherever the page hard-coded it -----------------
+   The page names its pink three ways: the utility class, an arbitrary hex in
+   the Tailwind class list (#e65c87 / #FF7096), and a handful of rose-*
+   utilities. Each theme answers with its own single accent, so the accent
+   stays the only saturated thing on the screen. ------------------------- */
+
+[data-zk-theme="paper"] #app-v [class*="bg-[#e65c87]"],
+[data-zk-theme="paper"] #app-v [class*="bg-[#FF7096]"],
+[data-zk-theme="paper"] #app-v [class*="bg-[#ff7096]"],
+[data-zk-theme="paper"] #app-v [class*="bg-[#ec4899]"] {
+    background: #8C3A2A !important;
+    color: #FBF8F1 !important;
+    box-shadow: none !important;
+}
+
+[data-zk-theme="night"] #app-v [class*="bg-[#e65c87]"],
+[data-zk-theme="night"] #app-v [class*="bg-[#FF7096]"],
+[data-zk-theme="night"] #app-v [class*="bg-[#ff7096]"],
+[data-zk-theme="night"] #app-v [class*="bg-[#ec4899]"] {
+    background: #E0A03C !important;
+    color: #1A1410 !important;
+    box-shadow: 0 0 26px rgba(224, 160, 60, .22) !important;
+}
+
+[data-zk-theme="clay"] #app-v [class*="bg-[#e65c87]"],
+[data-zk-theme="clay"] #app-v [class*="bg-[#FF7096]"],
+[data-zk-theme="clay"] #app-v [class*="bg-[#ff7096]"],
+[data-zk-theme="clay"] #app-v [class*="bg-[#ec4899]"] {
+    background: #B4552F !important;
+    color: #F6F1E4 !important;
+    box-shadow: none !important;
+}
+
+/* soft tints behind small chrome */
+[data-zk-theme="paper"] #app-v .bg-rose-100,
+[data-zk-theme="paper"] #app-v .bg-rose-100\/95,
+[data-zk-theme="paper"] #app-v .bg-rose-100\/80,
+[data-zk-theme="paper"] #app-v .bg-rose-50 {
+    background: rgba(140, 58, 42, .07) !important;
+}
+
+[data-zk-theme="night"] #app-v .bg-rose-100,
+[data-zk-theme="night"] #app-v .bg-rose-100\/95,
+[data-zk-theme="night"] #app-v .bg-rose-100\/80,
+[data-zk-theme="night"] #app-v .bg-rose-50 {
+    background: rgba(224, 160, 60, .16) !important;
+}
+
+[data-zk-theme="clay"] #app-v .bg-rose-100,
+[data-zk-theme="clay"] #app-v .bg-rose-100\/95,
+[data-zk-theme="clay"] #app-v .bg-rose-100\/80,
+[data-zk-theme="clay"] #app-v .bg-rose-50 {
+    background: rgba(78, 91, 46, .12) !important;
+}
+
+/* accent type: labels, icons, small marks */
+[data-zk-theme="paper"] #app-v [class*="text-[#d46a8c]"],
+[data-zk-theme="paper"] #app-v [class*="text-[#e65c87]"],
+[data-zk-theme="paper"] #app-v [class*="text-[#FF7096]"],
+[data-zk-theme="paper"] #app-v [class*="text-rose-"],
+[data-zk-theme="paper"] #app-v [class*="text-pink-"] {
+    color: #8C3A2A !important;
+}
+
+[data-zk-theme="night"] #app-v [class*="text-[#d46a8c]"],
+[data-zk-theme="night"] #app-v [class*="text-[#e65c87]"],
+[data-zk-theme="night"] #app-v [class*="text-[#FF7096]"],
+[data-zk-theme="night"] #app-v [class*="text-rose-"],
+[data-zk-theme="night"] #app-v [class*="text-pink-"] {
+    color: #E0A03C !important;
+}
+
+[data-zk-theme="clay"] #app-v [class*="text-[#d46a8c]"],
+[data-zk-theme="clay"] #app-v [class*="text-[#e65c87]"],
+[data-zk-theme="clay"] #app-v [class*="text-[#FF7096]"],
+[data-zk-theme="clay"] #app-v [class*="text-rose-"],
+[data-zk-theme="clay"] #app-v [class*="text-pink-"] {
+    color: #B4552F !important;
+}
+
+/* the pink hairline becomes the theme's own line */
+[data-zk-theme="paper"] #app-v [class*="border-rose-"] {
+    border-color: rgba(23, 20, 15, .16) !important;
+}
+
+[data-zk-theme="night"] #app-v [class*="border-rose-"] {
+    border-color: rgba(255, 240, 220, .16) !important;
+}
+
+[data-zk-theme="clay"] #app-v [class*="border-rose-"] {
+    border-color: rgba(58, 51, 40, .22) !important;
+}
+
+/* the last white pills: white/90 name tag, white/95 monograms */
+[data-zk-theme="night"] #app-v .bg-white\/85,
+[data-zk-theme="night"] #app-v .bg-white\/90,
+[data-zk-theme="night"] #app-v .bg-white\/95 {
+    background: rgba(255, 240, 220, .10) !important;
+}
+
+[data-zk-theme="paper"] #app-v .bg-white\/85,
+[data-zk-theme="paper"] #app-v .bg-white\/90,
+[data-zk-theme="paper"] #app-v .bg-white\/95 {
+    background: transparent !important;
+    border-color: rgba(23, 20, 15, .18) !important;
+}
+
+[data-zk-theme="clay"] #app-v .bg-white\/85,
+[data-zk-theme="clay"] #app-v .bg-white\/90,
+[data-zk-theme="clay"] #app-v .bg-white\/95 {
+    background: #F6F1E4 !important;
+}
+
+/* the plant's name tag */
+[data-zk-theme="paper"] .zk-pet-name-tag {
+    background: #F7F3EC !important;
+    border-color: rgba(23, 20, 15, .18) !important;
+    color: #17140F !important;
+    box-shadow: none !important;
+}
+
+[data-zk-theme="night"] .zk-pet-name-tag {
+    background: rgba(26, 20, 16, .88) !important;
+    border-color: rgba(255, 240, 220, .18) !important;
+    color: #F3E6D2 !important;
+    box-shadow: none !important;
+}
+
+[data-zk-theme="clay"] .zk-pet-name-tag {
+    background: #F6F1E4 !important;
+    border-color: rgba(58, 51, 40, .22) !important;
+    color: #3A3328 !important;
+    box-shadow: none !important;
+}
+
+/* --- the two bits of chrome that live outside #app-v --------------------- */
+[data-zk-theme="paper"] #sk-h {
+    background: #F7F3EC !important;
+    border-color: rgba(23, 20, 15, .16) !important;
+}
+[data-zk-theme="night"] #sk-h {
+    background: rgba(26, 20, 16, .92) !important;
+    border-color: rgba(255, 240, 220, .18) !important;
+}
+[data-zk-theme="clay"] #sk-h {
+    background: #F6F1E4 !important;
+    border-color: rgba(58, 51, 40, .22) !important;
+}
+
+[data-zk-theme="paper"] #sk-h i { color: #8C3A2A !important; }
+[data-zk-theme="night"] #sk-h i { color: #E0A03C !important; }
+[data-zk-theme="clay"] #sk-h i { color: #B4552F !important; }
+
+[data-zk-theme="paper"] #sec-ftr div[class*="bg-pink-"] {
+    background: rgba(140, 58, 42, .07) !important;
+    border-color: rgba(23, 20, 15, .16) !important;
+    color: #8C3A2A !important;
+}
+[data-zk-theme="night"] #sec-ftr div[class*="bg-pink-"] {
+    background: rgba(224, 160, 60, .12) !important;
+    border-color: rgba(255, 240, 220, .16) !important;
+    color: #E0A03C !important;
+}
+[data-zk-theme="clay"] #sec-ftr div[class*="bg-pink-"] {
+    background: rgba(78, 91, 46, .10) !important;
+    border-color: rgba(58, 51, 40, .22) !important;
+    color: #B4552F !important;
+}
+
+/* --- the last pink utilities inside the page ---------------------------- */
+[data-zk-theme="paper"] #app-v [class*="bg-pink-"] {
+    background: rgba(140, 58, 42, .07) !important;
+}
+[data-zk-theme="night"] #app-v [class*="bg-pink-"] {
+    background: rgba(224, 160, 60, .12) !important;
+}
+[data-zk-theme="clay"] #app-v [class*="bg-pink-"] {
+    background: rgba(78, 91, 46, .10) !important;
+}
+
+[data-zk-theme="paper"] #app-v [class*="border-pink-"] { border-color: rgba(23, 20, 15, .16) !important; }
+[data-zk-theme="night"] #app-v [class*="border-pink-"] { border-color: rgba(255, 240, 220, .16) !important; }
+[data-zk-theme="clay"] #app-v [class*="border-pink-"] { border-color: rgba(58, 51, 40, .22) !important; }
+
+/* one card radius per theme, including the couple's own wallpaper card */
+[data-zk-theme="paper"] #app-v .g-pink { border-radius: 2px !important; }
+[data-zk-theme="night"] #app-v .g-pink { border-radius: 22px !important; }
+[data-zk-theme="clay"] #app-v .g-pink { border-radius: 6px !important; }
+
+/* night keeps a single glow, not two different ones */
+[data-zk-theme="night"] #app-v .s-box,
+[data-zk-theme="night"] #app-v .g-card,
+[data-zk-theme="night"] #smart-player-container,
+[data-zk-theme="night"] #app-v [class*="bg-[#e65c87]"] {
+    box-shadow: 0 0 40px rgba(224, 160, 60, .14) !important;
+}
+
+/* --- the fixed plant needs the end of the document kept clear -------------
+   #zk-floating-pet is position:fixed, so it hovers over whatever is under it.
+   At the end of the scroll that is the footer, where the plant's name tag sits
+   on top of the NFC chip. Reserving the plant's own height at the end of the
+   page is the fix; moving the plant would only move the collision. --------- */
+html[data-zk-theme] #sec-ftr {
+    padding-bottom: 132px !important;
+}
+
+/* only the themes the picker offers are shown */
+.zk-theme-pick button[hidden] {
+    display: none !important;
+}
+
+/* --- nothing is read through the brand bar -------------------------------
+   The wordmark is fixed at the top of the window and has no background, so
+   whatever scrolls under it is drawn through the letters. That is the overlap
+   he saw: the story line crossed the wordmark. The theme gives the top of the
+   window its own ground, fading out below the wordmark, so content passes
+   behind the bar instead of through it. -------------------------------- */
+html[data-zk-theme="clay"] body::after {
+    content: "" !important;
+    display: block !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 112px;
+    background-color: transparent !important;
+    background-image: linear-gradient(180deg, #EFE6D8 0%, #EFE6D8 74%, rgba(239, 230, 216, 0) 100%) !important;
+    background-repeat: no-repeat !important;
+    pointer-events: none;
+    z-index: 99;
+}
