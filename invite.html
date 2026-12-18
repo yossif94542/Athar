@@ -412,7 +412,7 @@ button:disabled{background:#EFEDEA;color:#A9A29C;cursor:not-allowed}
       /* the account call only answers on the site's own address; say so
          instead of leaving a client with "try again" forever */
       if (err && (err.code === 'auth/internal-error' || err.code === 'auth/network-request-failed')) {
-        return fail('This page is open at ' + location.origin + ', and account sign-up only works on the site\'s own address. Open the link again from https://yossif94542.github.io/zekra/ .');
+        return fail('This page is open at ' + location.origin + ', and account sign-up only works on the site\'s own address. Open the link again from https://yossif94542.github.io/Athar/ .');
       }
       if (err && /permission_denied|PERMISSION_DENIED/i.test(String(err.code || '') + ' ' + String(err.message || ''))) {
         return fail(T.rules || 'The database refused this.');

@@ -5575,6 +5575,10 @@
     #zk-chat-btn:active { transform: scale(.96); }
     #zk-chat-btn svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     body.chat-open #zk-chat-btn { display: none; }
+    /* the room sheet covers the bottom of the screen, so the chat bubble would
+       sit on top of its own buttons. While the sheet is open the bubble steps
+       aside; it comes back when the sheet closes. */
+    body.zk-room-open #zk-chat-btn { display: none; }
 
 /* a press is a tap, not a text selection; fields and the copy targets keep it */
 html,body{-webkit-user-select:none !important;user-select:none !important;-webkit-touch-callout:none}
@@ -6105,7 +6109,7 @@ setTimeout(function () {
     </div>
 
     <!-- 1. Header Section: Small Top-Left Logo -->
-    <div id="zekra-logo" class="fixed top-5 left-5 flex items-center gap-2 z-[100] cursor-pointer"
+    <div id="zekra-logo" class="absolute top-5 left-5 flex items-center gap-2 z-[100] cursor-pointer"
         title="Admin Settings (3-Clicks)">
         <!-- the wordmark beside this is the mark: no logo image is asked for -->
         <div id="nav-logo-icon"
@@ -6122,7 +6126,7 @@ setTimeout(function () {
             <div id="global-broadcast-banner" style="display:none;"></div>
 
 <div id="sk-h"
-        class="fixed top-[40%] -right-2 w-12 h-16 bg-white rounded-l-[30px] cursor-pointer flex items-center justify-center z-[1000] border border-pink-100">
+        class="fixed top-[40%] right-0 w-12 h-16 bg-white rounded-l-[30px] cursor-pointer flex items-center justify-center z-[1000] border border-pink-100">
         <i class="ri-pencil-ruler-2-fill text-pink-400 ml-1"></i>
     </div>
 
@@ -6356,8 +6360,7 @@ body.fx-blur .chat-container,body.fx-blur .soul-settings-pane,body.fx-blur .pin-
                     <!-- Card 1 -->
                     <div class="g-card w-full pt-8 pb-14 px-6 flex flex-col items-center justify-center relative z-10">
                         <span class="f-cur text-pink-300 text-[16px] mb-2 font-bold">always</span>
-                        <h3 class="f-ser text-[26px] text-[#5c4a3d] font-bold mb-0 leading-tight">I'm always with YOU
-                        </h3>
+                        <h3 class="f-ser text-[26px] text-[#5c4a3d] font-bold mb-0 leading-tight">I'm always with you</h3>
                     </div>
 
                     <!-- Divider 1 -->
@@ -6371,8 +6374,7 @@ body.fx-blur .chat-container,body.fx-blur .soul-settings-pane,body.fx-blur .pin-
                     <div
                         class="g-card w-full pt-10 pb-14 px-6 flex flex-col items-center justify-center -mt-8 relative z-10">
                         <span class="f-cur text-pink-300 text-[16px] mb-2 font-bold">forever</span>
-                        <h3 class="f-cur text-[34px] text-[#c2185b] font-bold leading-none">remember i'm never stop
-                            loving<br>YOUU</h3>
+                        <h3 class="f-cur text-[34px] text-[#c2185b] font-bold leading-none">I never stop loving you</h3>
                     </div>
 
                     <!-- Divider 2 -->
@@ -6387,7 +6389,7 @@ body.fx-blur .chat-container,body.fx-blur .soul-settings-pane,body.fx-blur .pin-
                         <span class="f-cur text-pink-300 text-[18px] mb-6 font-bold">eternally</span>
                         <h3 class="f-pix text-[14px] text-[#900020] uppercase text-center leading-[2] tracking-wide"
                             style="text-shadow: 0 0 10px rgba(255, 105, 180, 0.8), 0 0 20px rgba(255, 105, 180, 0.4);">
-                            I'M YOURS,<br>YOU IS MINE
+                            IT'S YOU,<br>ONLY YOU
                         </h3>
                     </div>
                 </div>
@@ -6427,7 +6429,7 @@ body.fx-blur .chat-container,body.fx-blur .soul-settings-pane,body.fx-blur .pin-
                     <div class="text-left mb-2.5">
                         <span class="text-[11px] font-semibold text-gray-500 f-qs">Right now I feel</span>
                     </div>
-                    <div id="vibe-buttons-container" data-zk-spk="mine" class="relative z-20 grid grid-cols-3 gap-2 mb-3">
+                    <div id="vibe-buttons-container" data-zk-spk="mine" class="relative z-20 flex flex-wrap gap-2 mb-3">
                         <!-- Populated dynamically based on gender -->
                     </div>
 
@@ -6523,7 +6525,7 @@ body.fx-blur .chat-container,body.fx-blur .soul-settings-pane,body.fx-blur .pin-
                     <p class="text-xs text-gray-500 f-qs mb-4">Shared plans and little moments ahead.</p>
 
                     <!-- Plans List -->
-                    <div id="plans-list-container" class="space-y-2 mb-4 max-h-[220px] overflow-y-auto scrollbar-hide">
+                    <div id="plans-list-container" class="space-y-2 mb-4 max-h-[252px] overflow-y-auto scrollbar-hide">
                         <div class="text-center py-4 text-xs text-gray-400 f-qs">No plans added yet.</div>
                     </div>
 
@@ -8267,9 +8269,38 @@ body.fx-blur .chat-container,body.fx-blur .soul-settings-pane,body.fx-blur .pin-
                 window.firebaseData = fbApp.database();
                 window.firebaseData.goOnline();
 
+                /* A room whose vault does not exist yet is not a finished room.
+                   Before this, the first of the two saw a complete-looking page
+                   with a default name and no way to tell it was waiting. */
+                const showVaultWaiting = () => {
+                    try {
+                        if (document.getElementById('zk-vault-waiting')) return;
+                        const app = document.getElementById('app-v');
+                        if (app) app.style.display = 'none';
+                        const box = document.createElement('div');
+                        box.id = 'zk-vault-waiting';
+                        box.style.cssText = 'position:fixed;inset:0;z-index:100050;display:flex;align-items:center;justify-content:center;padding:28px;background:#FDFCF0;text-align:center';
+                        box.innerHTML = '<p style="max-width:320px;margin:0;font:600 15px/1.6 \'IBM Plex Sans Arabic\',system-ui,sans-serif;color:#2A211C">' +
+                            'Your vault is not finished yet. It opens by itself when the second person joins with their link.' +
+                            '</p>';
+                        document.body.appendChild(box);
+                    } catch (e) { }
+                };
+
                 const startCloudSync = () => {
                     if (window.__zekraCloudListenersStarted) return;
                     window.__zekraCloudListenersStarted = true;
+
+                    /* if the vault record is not there, say so instead of drawing
+                       a finished-looking room over nothing */
+                    if (currentRole !== 'master' && currentUser !== 'guest') {
+                        try {
+                            const vid = (window.SanctuaryEngine && SanctuaryEngine.getActiveUID) ? (SanctuaryEngine.getActiveUID() || currentUser) : currentUser;
+                            window.firebaseData.ref('users/' + vid).once('value').then(function (snap) {
+                                if (!snap || !snap.exists()) showVaultWaiting();
+                            }).catch(function () { /* a refused read is not proof of an empty vault */ });
+                        } catch (e) { }
+                    }
 
                     if (currentUser !== 'guest') {
                         const vaultId = SanctuaryEngine.getActiveUID() || currentUser;
@@ -8330,7 +8361,12 @@ body.fx-blur .chat-container,body.fx-blur .soul-settings-pane,body.fx-blur .pin-
                         }
 
                         SanctuaryEngine.listenToVault(vaultId, vaultData => {
-                            if (!vaultData) return;
+                            if (!vaultData) {
+                                /* nothing is stored for this account yet: say it is
+                                   waiting instead of drawing a finished room */
+                                if (currentRole !== 'master') showVaultWaiting();
+                                return;
+                            }
                             window.__latestVaultMeta = vaultData;
                             if (typeof window.applySmartPartnerNames === 'function') {
                                 window.applySmartPartnerNames(vaultData);
@@ -8452,7 +8488,11 @@ body.fx-blur .chat-container,body.fx-blur .soul-settings-pane,body.fx-blur .pin-
                         else if (embedUrl.includes('/album/')) embedUrl = embedUrl.replace('/album/', '/embed/album/');
                         else if (embedUrl.includes('/artist/')) embedUrl = embedUrl.replace('/artist/', '/embed/artist/');
                     }
-                    spr.innerHTML = `<iframe style="border-radius:12px" src="${embedUrl}?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+                    /* A track player is 152 tall. A playlist, album or artist page needs
+                       352, or Spotify clips its own list inside the frame. The
+                       player takes the card's width either way. */
+                    const embedHeight = /\/(playlist|album|artist)\//.test(embedUrl) ? 352 : 152;
+                    spr.innerHTML = `<iframe style="border-radius:12px;width:100%;max-width:100%;display:block" src="${embedUrl}?utm_source=generator&theme=0" width="100%" height="${embedHeight}" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
                     if (lyBox) lyBox.classList.add('hidden');
                 } else {
                     spr.classList.add('hidden'); vpl.classList.remove('hidden');
@@ -13146,7 +13186,7 @@ body.fx-blur .chat-container,body.fx-blur .soul-settings-pane,body.fx-blur .pin-
                         return window.location.origin + window.location.pathname.replace(/[^/]*$/, '');
                     }
                 } catch (e) { }
-                return 'https://yossif94542.github.io/zekra/';
+                return 'https://yossif94542.github.io/Athar/';
             };
 
             window.makeInvite = async function (count) {
@@ -14196,7 +14236,7 @@ body.fx-blur .chat-container,body.fx-blur .soul-settings-pane,body.fx-blur .pin-
             window.createNewSoulmatePrompt = async function() {
                 const folderName = prompt("Enter Folder / Group Name (e.g., Solmit1):");
                 if (!folderName) return;
-                const userA = prompt("Enter Username for Partner A (e.g., Youssef):");
+                const userA = prompt("Enter Username for Partner A (e.g., Sam):");
                 if (!userA) return;
                 const passA = prompt("Enter Password for Partner A:");
                 if (!passA) return;
@@ -15790,7 +15830,7 @@ body.fx-blur .chat-container,body.fx-blur .soul-settings-pane,body.fx-blur .pin-
                     <input type="text" id="first-date-image-url" placeholder="Or paste the picture link here (https://...)"
                         class="w-full bg-gray-50 border border-gray-200 rounded-2xl p-2.5 text-xs font-bold text-gray-800 outline-none focus:border-pink-400 font-quicksand text-left mb-2">
                     <div id="first-date-img-preview-wrap" class="hidden relative w-full h-36 rounded-2xl overflow-hidden border border-pink-200 bg-gray-50" style="display: none;">
-                        <img id="first-date-img-preview" src="" alt="First Date Preview" class="w-full h-full object-cover">
+                        <img id="first-date-img-preview" alt="First Date Preview" class="w-full h-full object-cover">
                         <button type="button" onclick="clearFirstDateImage()" title="Remove image"
                             class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/60 text-white text-xs flex items-center justify-center cursor-pointer z-20"
                             style="min-height: 24px; min-width: 24px;">✕</button>
@@ -16350,7 +16390,7 @@ body.fx-blur .chat-container,body.fx-blur .soul-settings-pane,body.fx-blur .pin-
                 btn.type = 'button';
                 btn.className = `vibe-btn relative z-20 hover:bg-pink-50 border rounded-[20px] p-2.5 text-xs font-bold font-quicksand shadow-2xs transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer ${m._isCustom ? 'pr-6' : ''} ${isSel ? 'bg-pink-100 border-pink-400 text-pink-600' : 'bg-white border-pink-100 hover:border-pink-300 text-gray-700'}`;
                 btn.setAttribute('data-text', m.text);
-                btn.innerHTML = `<span class="text-base select-none pointer-events-none">${m.emoji}</span> <span class="truncate pointer-events-none">${m.text}</span>`;
+                btn.innerHTML = `<span class="text-base select-none pointer-events-none">${m.emoji}</span> <span class="whitespace-nowrap pointer-events-none">${m.text}</span>`;
                 btn.onclick = () => window.selectMyVibe(m.emoji, m.text);
 
                 if (m._isCustom) {
@@ -18002,10 +18042,15 @@ body.fx-blur .chat-container,body.fx-blur .soul-settings-pane,body.fx-blur .pin-
         // its own declaration, so the count threw, and everything after it in
         // this render pass - the letter list included - never ran
         var sit = eligibleSituation();
+        /* Opening a letter used to take it off the branch and show nothing:
+           the list only ever held unopened ones, so the words the button
+           promised never appeared anywhere. A letter this side has opened
+           stays, with its text. */
+        var sitShown = all.filter(isSituation);
         window.ZKLettersWaitingCount = sit.filter(function (l) { return l.from !== me && !l.opened; }).length;
         if (plantList && plantBox) {
-            plantBox.style.display = sit.length ? "block" : "none";
-            plantList.innerHTML = sit.map(function (l) {
+            plantBox.style.display = (sit.length || sitShown.length) ? "block" : "none";
+            plantList.innerHTML = sitShown.map(function (l) {
                 var mine = l.from === me;
                 return "<div class=\"zk-ow-item\" data-ow-id=\"" + esc(l.id) + "\"><b>" + esc(l.situation || "") + "</b>" + (mine ? "Sealed. Waiting for its moment." : (l.opened ? esc(l.text) : "<button type=\"button\" class=\"zk-ow-open\" data-ow-open=\"" + esc(l.id) + "\">Open the letter</button>")) + "</div>";
             }).join("");
@@ -18503,6 +18548,7 @@ body.fx-blur .chat-container,body.fx-blur .soul-settings-pane,body.fx-blur .pin-
         var orb = document.getElementById('zk-floating-pet-orb');
         if (!orb) return;
         var open = roomOpen();
+        document.body.classList.toggle('zk-room-open', open);
         if (open && !wasOpen) markSeen();       // opening the room is what settles it
         wasOpen = open;
         var show = !open && hasNews();
@@ -18523,7 +18569,9 @@ body.fx-blur .chat-container,body.fx-blur .soul-settings-pane,body.fx-blur .pin-
         var modal = document.getElementById('zk-corner-modal');
         if (modal && window.MutationObserver) {
             new MutationObserver(function () {
-                if (modal.classList.contains('is-open')) stopNow();
+                var openNow = modal.classList.contains('is-open') || modal.hidden === false;
+                document.body.classList.toggle('zk-room-open', openNow);
+                if (openNow) stopNow();
             }).observe(modal, { attributes: true, attributeFilter: ['class', 'hidden'] });
         }
     } catch (e) {}

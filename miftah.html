@@ -628,12 +628,12 @@ body.no-scroll{overflow:hidden}
             <div class="card-head"><h3>Public Card</h3></div>
             <div class="pcard">
               <div class="pcard-top">
-                <span class="av" id="pcAv">Y</span>
-                <span class="who2"><span class="nm" id="pcName">Youssef Tito</span><span class="hd" id="pcHandle">@tito_99</span></span>
+                <span class="av" id="pcAv"></span>
+                <span class="who2"><span class="nm" id="pcName">—</span><span class="hd" id="pcHandle">—</span></span>
                 <span class="live-chip"><span class="pip"></span>Live</span>
               </div>
-              <p class="bio" id="pcBio">Gamer &amp; Creator</p>
-              <span class="plink" id="pcLink">yossif94542.github.io/zekra/p/tito_99</span>
+              <p class="bio" id="pcBio">—</p>
+              <span class="plink" id="pcLink">yossif94542.github.io/Athar/p.html#…</span>
             </div>
             <div class="pcard-acts">
               <button class="mini-btn" id="copyPubLink">Copy public link</button>
@@ -644,10 +644,10 @@ body.no-scroll{overflow:hidden}
           <div class="card">
             <div class="card-head"><h3>Fields</h3></div>
             <div class="fields">
-              <div class="fld"><span class="lb">Name</span><input id="fName" name="name" autocomplete="name" value="Youssef Tito" dir="auto" aria-label="Your name"><button class="sw" data-f="name" aria-pressed="true" aria-label="Name visible in public"><span></span></button></div>
-              <div class="fld"><span class="lb">Handle</span><input id="fHandle" value="@tito_99" dir="auto"><button class="sw" data-f="handle" aria-pressed="true" aria-label="Handle visible in public"><span></span></button></div>
-              <div class="fld"><span class="lb">Bio</span><input id="fBio" value="Gamer &amp; Creator" dir="auto"><button class="sw" data-f="bio" aria-pressed="true" aria-label="Bio visible in public"><span></span></button></div>
-              <div class="fld"><span class="lb">Link</span><input id="fLink" value="tito.gg" dir="auto"><button class="sw" data-f="link" aria-pressed="true" aria-label="Link visible in public"><span></span></button></div>
+              <div class="fld"><span class="lb">Name</span><input id="fName" name="name" autocomplete="name" value="" placeholder="Your name" dir="auto" aria-label="Your name"><button class="sw" data-f="name" aria-pressed="true" aria-label="Name visible in public"><span></span></button></div>
+              <div class="fld"><span class="lb">Handle</span><input id="fHandle" value="" placeholder="@yourhandle" dir="auto"><button class="sw" data-f="handle" aria-pressed="true" aria-label="Handle visible in public"><span></span></button></div>
+              <div class="fld"><span class="lb">Bio</span><input id="fBio" value="" placeholder="A line about you" dir="auto"><button class="sw" data-f="bio" aria-pressed="true" aria-label="Bio visible in public"><span></span></button></div>
+              <div class="fld"><span class="lb">Link</span><input id="fLink" value="" placeholder="your.site" dir="auto"><button class="sw" data-f="link" aria-pressed="true" aria-label="Link visible in public"><span></span></button></div>
             </div>
             <p class="note">The switch on each field: open to the public, or hidden in the vault.</p>
           </div>
@@ -1017,9 +1017,9 @@ body.no-scroll{overflow:hidden}
       if(enc.length<1600 || pubAcc.length===1){ q.push('a='+enc); break; }
       pubAcc.pop();
     }
-    return 'https://yossif94542.github.io/zekra/p.html'+(q.length?'#'+q.join('&'):'');
+    return 'https://yossif94542.github.io/Athar/p.html'+(q.length?'#'+q.join('&'):'');
   }
-  function pubLinkShort(){ return 'yossif94542.github.io/zekra/p.html#…'; }
+  function pubLinkShort(){ return 'yossif94542.github.io/Athar/p.html#…'; }
   function renderPub(){
     Object.keys(FIELDS).forEach(function(k){
       var el=$(FIELDS[k][1]); if(!el) return;
