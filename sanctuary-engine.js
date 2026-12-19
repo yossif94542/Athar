@@ -437,29 +437,10 @@
                             user = cred.user;
                             usedPassword = pw;
                         } catch (authError) {
-                            const code = authError && authError.code ? authError.code : '';
-                            const isAccountMissing = code === 'auth/user-not-found' || code === 'auth/invalid-credential';
                             console.warn("🛡️ MASTER BYPASS: sign-in failed -", authError && authError.message);
-                            if (isAccountMissing) {
-                                try {
-                                    const secondary = firebase.initializeApp(firebaseConfig, "MasterProvision_" + Date.now());
-                                    try {
-                                        const created = await secondary.auth().createUserWithEmailAndPassword(masterEmail, pw);
-                                        // The account was made on a throwaway app; the page's own
-                                        // Auth instance is still signed out, and every check that
-                                        // matters reads that one. Sign it in for real.
-                                        const primaryCred = await firebase.auth().signInWithEmailAndPassword(masterEmail, pw);
-                                        await Engine.noteMasterPassword(pw);
-                                        user = (primaryCred && primaryCred.user) ? primaryCred.user : created.user;
-                                        usedPassword = pw;
-                                        console.log("🛡️ MASTER BYPASS: master auth account created");
-                                    } finally {
-                                        await secondary.delete();
-                                    }
-                                } catch (creationError) {
-                                    console.warn("🛡️ MASTER BYPASS: auto-creation failed:", creationError && creationError.message);
-                                }
-                            }
+                            // The master account is never created from here. If it is missing,
+                            // the console stays shut; the master is made once, in the Firebase
+                            // Console, not by whoever types a password first.
                         }
                     }
                 }
